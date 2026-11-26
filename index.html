@@ -1,0 +1,2458 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>aftësi. — Platforma Digjitale e Aftësive dhe Mundësive</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Fraunces', 'serif'],
+                    },
+                    colors: {
+                        stonecanvas: '#EFEAE2',
+                        stonesurface: '#F8F5F0',
+                        stoneborder: '#E3DCD0',
+                        navydeep: '#0F1E36',
+                        navymid: '#172B4D',
+                        burgundy: {
+                            50: '#FDF2F4',
+                            100: '#F9DCE1',
+                            600: '#5E1924',
+                            700: '#721C2B',
+                            800: '#4A111B',
+                        },
+                        warmbrown: {
+                            DEFAULT: '#2A241F',
+                            muted: '#5C5349',
+                            sand: '#C8B9A6',
+                        }
+                    },
+                    boxShadow: {
+                        'card': '0 10px 28px -12px rgba(15, 30, 54, 0.08)',
+                        'card-hover': '0 20px 38px -14px rgba(94, 25, 36, 0.16)',
+                        'nav': '0 4px 20px -4px rgba(15, 30, 54, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #EFEAE2;
+            color: #2A241F;
+            overflow-x: hidden;
+        }
+        h1, h2, .font-display {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.02em;
+        }
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .view-enter {
+            animation: viewEnter 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes pulseLive {
+            0% { transform: scale(0.9); opacity: 0.85; }
+            70% { transform: scale(1.9); opacity: 0; }
+            100% { transform: scale(1.9); opacity: 0; }
+        }
+        .live-ring {
+            animation: pulseLive 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .glass-backdrop {
+            background: rgba(15, 30, 54, 0.56);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+
+    <style id="aftesi-aesthetic-redesign">
+        :root {
+            --ink: #17243B;
+            --ink-soft: #33435D;
+            --primary: #4F5FEA;
+            --primary-dark: #3948C8;
+            --mint: #19A995;
+            --mint-soft: #E4F7F2;
+            --coral: #FF806B;
+            --canvas: #F4F6FB;
+            --surface: #FFFFFF;
+            --line: #E4E8F1;
+            --muted: #718096;
+            --shadow: 0 14px 40px rgba(29, 43, 77, .08);
+            --shadow-hover: 0 22px 50px rgba(57, 72, 200, .15);
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--canvas) !important;
+            color: var(--ink) !important;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -.01em;
+        }
+        h1, h2, h3, .font-display { letter-spacing: -.045em; }
+        ::selection { background: #DDE2FF; color: var(--ink); }
+
+        /* Replacing the original muted burgundy/stone palette with a crisp
+           indigo + mint system while retaining the site's existing markup. */
+        .bg-stonecanvas { background-color: var(--canvas) !important; }
+        .bg-stonesurface { background-color: var(--surface) !important; }
+        .border-stoneborder { border-color: var(--line) !important; }
+        .text-navydeep { color: var(--ink) !important; }
+        .text-navymid { color: var(--ink-soft) !important; }
+        .text-warmbrown-muted { color: var(--muted) !important; }
+        .text-warmbrown-sand { color: #9AA6C2 !important; }
+        .bg-navydeep { background-color: var(--ink) !important; }
+        .bg-navymid { background-color: #263653 !important; }
+        .border-navymid { border-color: #33435D !important; }
+
+        .bg-burgundy-50 { background-color: #EEF0FF !important; }
+        .bg-burgundy-100 { background-color: #DDE2FF !important; }
+        .bg-burgundy-600 { background-color: var(--primary) !important; }
+        .bg-burgundy-700 { background-color: var(--primary-dark) !important; }
+        .bg-burgundy-800 { background-color: #2F3CA8 !important; }
+        .text-burgundy-600, .text-burgundy-700 { color: var(--primary) !important; }
+        .border-burgundy-100 { border-color: #DDE2FF !important; }
+        .border-burgundy-600 { border-color: var(--primary) !important; }
+        .hover\\:bg-burgundy-700:hover { background-color: var(--primary-dark) !important; }
+        .hover\\:text-burgundy-600:hover { color: var(--primary) !important; }
+        .hover\\:border-burgundy-600:hover { border-color: var(--primary) !important; }
+        .hover\\:bg-stonecanvas:hover { background-color: #EEF1F8 !important; }
+
+        header {
+            background: rgba(255,255,255,.88) !important;
+            border-color: rgba(224,230,241,.9) !important;
+            box-shadow: 0 5px 24px rgba(23,36,59,.055) !important;
+            backdrop-filter: blur(18px) saturate(160%) !important;
+        }
+        header .h-9 { border-radius: 14px !important; }
+        .nav-link { transition: all .22s ease !important; }
+        .nav-link:hover { transform: translateY(-1px); }
+        .nav-link[data-nav="home"] { }
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), #7180FF) !important;
+            box-shadow: 0 8px 18px rgba(79,95,234,.2) !important;
+        }
+        .nav-cta:hover { background: var(--primary-dark) !important; transform: translateY(-1px); }
+
+        #view-home > div:first-child {
+            background:
+                radial-gradient(ellipse at 14% 18%, rgba(25,169,149,.13), transparent 34%),
+                radial-gradient(ellipse at 88% 10%, rgba(79,95,234,.15), transparent 36%),
+                linear-gradient(180deg, #FFFFFF 0%, #F2F4FF 100%) !important;
+            border-color: var(--line) !important;
+        }
+        #view-home h1 span { color: var(--primary) !important; }
+        #view-home .inline-flex.rounded-full {
+            background: #EAF8F5 !important;
+            border-color: #CDEFE7 !important;
+            color: #148C7D !important;
+        }
+        #view-home .inline-flex.rounded-full .rounded-full { background: var(--mint) !important; }
+
+        button, input, select, textarea { font-family: inherit; }
+        button { -webkit-tap-highlight-color: transparent; }
+        button:not(:disabled) { transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, border-color .2s ease; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+            outline: 3px solid rgba(79,95,234,.2) !important;
+            outline-offset: 2px;
+        }
+        button.bg-burgundy-600, button.bg-navydeep,
+        .nav-cta, form button[type="submit"] {
+            box-shadow: 0 9px 20px rgba(79,95,234,.17);
+        }
+        button.bg-burgundy-600:hover, button.bg-navydeep:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 13px 26px rgba(79,95,234,.22);
+        }
+
+        .shadow-card, .shadow-nav {
+            box-shadow: var(--shadow) !important;
+        }
+        .shadow-card-hover { box-shadow: var(--shadow-hover) !important; }
+        .rounded-2xl, .rounded-3xl { border-radius: 22px !important; }
+        .rounded-xl { border-radius: 14px !important; }
+
+        #view-home .grid > div,
+        #view-home button.group,
+        #view-pro #pro-grid > *,
+        #view-young #young-grid > *,
+        #view-rent #rent-grid > *,
+        #view-academy .acad-panel > *,
+        #acad-interns-grid > *,
+        #view-dashboard > div > .grid > div {
+            border-color: var(--line) !important;
+            box-shadow: var(--shadow);
+            transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+        }
+        #view-home .grid > div:hover,
+        #view-home button.group:hover,
+        #view-pro #pro-grid > *:hover,
+        #view-young #young-grid > *:hover,
+        #view-rent #rent-grid > *:hover,
+        #view-academy .acad-panel > *:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        #view-home .bg-navydeep.text-stonesurface {
+            background:
+                radial-gradient(circle at 90% 10%, rgba(25,169,149,.22), transparent 34%),
+                linear-gradient(125deg, #17243B, #263A60) !important;
+            border: 1px solid rgba(255,255,255,.12) !important;
+        }
+        #view-home .bg-navydeep.text-stonesurface button {
+            background: linear-gradient(135deg, var(--primary), #7784FF) !important;
+        }
+
+        #view-pro > div:first-child,
+        #view-young > div:first-child,
+        #view-academy > div:first-child,
+        #view-rent > div:first-child {
+            background:
+                radial-gradient(ellipse at 92% 0%, rgba(79,95,234,.09), transparent 35%),
+                linear-gradient(180deg, #FFFFFF, #F6F7FC) !important;
+        }
+        #view-pro .mt-8, #view-young .mt-8, #view-rent .mt-8 {
+            background: #EEF1F8 !important;
+            border-color: var(--line) !important;
+        }
+        select, input, textarea {
+            background-color: #FFFFFF !important;
+            border-color: #DDE3EF !important;
+            color: var(--ink) !important;
+            border-radius: 13px !important;
+            transition: border-color .2s ease, box-shadow .2s ease;
+        }
+        select:focus, input:focus, textarea:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 4px rgba(79,95,234,.09) !important;
+        }
+        label { color: #53627B !important; }
+
+        #young-free-toggle {
+            background: #E7F8F3 !important;
+            border-color: #A8E5D8 !important;
+            color: #128875 !important;
+        }
+        #young-free-toggle .bg-burgundy-600 { background: var(--mint) !important; }
+        .live-ring { background: var(--mint) !important; }
+
+        .glass-backdrop { background: rgba(18,29,49,.62) !important; }
+        #mobile-drawer { background: rgba(255,255,255,.98) !important; }
+        footer { background: #17243B !important; }
+
+        @media (max-width: 640px) {
+            #view-home > div:first-child { padding-top: 3.25rem; padding-bottom: 4rem; }
+            #view-home h1 { font-size: clamp(2.25rem, 10vw, 3.2rem) !important; }
+            .rounded-3xl { border-radius: 20px !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+
+
+<style id="aftesi-grey-fig-theme">
+    :root {
+        color-scheme: light;
+        --aft-bg: #E7E7E9;
+        --aft-surface: #F1F1F3;
+        --aft-card: #F8F8F9;
+        --aft-line: #D2D2D6;
+        --aft-text: #29282D;
+        --aft-muted: #68666E;
+        --aft-fig: #54202C;
+        --aft-fig-hover: #3E1720;
+        --aft-fig-soft: #E9DDE0;
+        --aft-shadow: 0 12px 32px rgba(35, 28, 31, .08);
+    }
+    html[data-aft-theme="dark"] {
+        color-scheme: dark;
+        --aft-bg: #222226;
+        --aft-surface: #29292E;
+        --aft-card: #303036;
+        --aft-line: #414148;
+        --aft-text: #F0EDF0;
+        --aft-muted: #AAA6AE;
+        --aft-fig: #713644;
+        --aft-fig-hover: #874655;
+        --aft-fig-soft: #422B32;
+        --aft-shadow: 0 14px 36px rgba(0,0,0,.22);
+    }
+    body {
+        background: var(--aft-bg) !important;
+        color: var(--aft-text) !important;
+        transition: background-color .25s ease, color .25s ease;
+    }
+    .bg-stonecanvas, .bg-white, .bg-stonesurface { background-color: var(--aft-surface) !important; }
+    .bg-stonecanvas { background-color: var(--aft-bg) !important; }
+    .border-stoneborder, .border-burgundy-100 { border-color: var(--aft-line) !important; }
+    .text-navydeep, .text-warmbrown, .text-gray-900 { color: var(--aft-text) !important; }
+    .text-warmbrown-muted, .text-gray-500, .text-gray-600 { color: var(--aft-muted) !important; }
+    .bg-burgundy-50, .bg-burgundy-100 { background-color: var(--aft-fig-soft) !important; }
+    .bg-burgundy-600, .nav-cta, button.bg-burgundy-600 { background-color: var(--aft-fig) !important; }
+    .bg-burgundy-700, .hover\:bg-burgundy-700:hover { background-color: var(--aft-fig-hover) !important; }
+    .text-burgundy-600, .text-burgundy-700 { color: var(--aft-fig) !important; }
+    .border-burgundy-600 { border-color: var(--aft-fig) !important; }
+    button.bg-burgundy-600:hover, .nav-cta:hover { background-color: var(--aft-fig-hover) !important; }
+    header {
+        background: color-mix(in srgb, var(--aft-surface) 92%, transparent) !important;
+        border-color: var(--aft-line) !important;
+        box-shadow: var(--aft-shadow) !important;
+    }
+    #mobile-drawer { background: var(--aft-surface) !important; }
+    #view-home > div:first-child,
+    #view-pro > div:first-child, #view-young > div:first-child,
+    #view-academy > div:first-child, #view-rent > div:first-child {
+        background: linear-gradient(145deg, var(--aft-surface), var(--aft-bg)) !important;
+        border-color: var(--aft-line) !important;
+    }
+    #view-home .inline-flex.rounded-full {
+        background: var(--aft-fig-soft) !important;
+        border-color: var(--aft-line) !important;
+        color: var(--aft-fig) !important;
+    }
+    #view-home .inline-flex.rounded-full .rounded-full,
+    .live-ring { background: var(--aft-fig) !important; }
+    #view-home h1 span, #view-home .text-burgundy-600 { color: var(--aft-fig) !important; }
+    #view-home .bg-navydeep.text-stonesurface {
+        background: linear-gradient(130deg, #28272C, var(--aft-fig)) !important;
+    }
+    select, input, textarea {
+        background-color: var(--aft-card) !important;
+        border-color: var(--aft-line) !important;
+        color: var(--aft-text) !important;
+    }
+    select:focus, input:focus, textarea:focus {
+        border-color: var(--aft-fig) !important;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--aft-fig) 13%, transparent) !important;
+    }
+    label { color: var(--aft-muted) !important; }
+    #young-free-toggle { background: var(--aft-fig-soft) !important; border-color: var(--aft-line) !important; color: var(--aft-fig) !important; }
+    footer { background: #29272B !important; border-color: #40383B !important; }
+    #theme-toggle, #language-toggle { color: var(--aft-text) !important; border-color: var(--aft-line) !important; background: var(--aft-card) !important; }
+    #language-menu { background: var(--aft-surface) !important; border-color: var(--aft-line) !important; color: var(--aft-text) !important; }
+    #language-menu button { color: var(--aft-text) !important; }
+    #language-menu button:hover { background: var(--aft-bg) !important; }
+    html[data-aft-theme="dark"] .shadow-card,
+    html[data-aft-theme="dark"] .shadow-nav,
+    html[data-aft-theme="dark"] .shadow-card-hover { box-shadow: var(--aft-shadow) !important; }
+    html[data-aft-theme="dark"] .bg-navydeep { background-color: #25242A !important; }
+    html[data-aft-theme="dark"] .text-stonesurface,
+    html[data-aft-theme="dark"] .text-white { color: #F4F0F2 !important; }
+    html[data-aft-theme="dark"] .bg-stonecanvas\/80 { background-color: rgba(34,34,38,.8) !important; }
+    html[data-aft-theme="dark"] .hover\:bg-stonecanvas:hover { background-color: #393940 !important; }
+    @media (max-width: 640px) {
+        header .h-16, header .h-20 { gap: .5rem; }
+        #theme-toggle, #language-toggle { padding: .55rem; }
+    }
+</style>
+
+</head>
+<body class="antialiased min-h-screen flex flex-col selection:bg-burgundy-600 selection:text-white">
+
+    <!-- ==================== HEADER & NAVIGIMI MULTI-FAQËSH ==================== -->
+    <header class="sticky top-0 z-40 bg-stonesurface/95 backdrop-blur-md border-b border-stoneborder shadow-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
+                    <span class="w-9 h-9 rounded-xl bg-burgundy-600 text-stonesurface flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:bg-burgundy-700 transition-colors">
+                        a.
+                    </span>
+                    <div>
+                        <span class="font-display font-extrabold text-xl sm:text-2xl text-navydeep tracking-tight">aftësi<span class="text-burgundy-600">.</span></span>
+                        <span class="hidden xl:block text-[10px] font-semibold uppercase tracking-widest text-warmbrown-muted -mt-1">Ekosistem Digjital</span>
+                    </div>
+                </button>
+
+                <!-- Navigimi Desktop -->
+                <nav class="hidden lg:flex items-center gap-1" aria-label="Navigimi kryesor">
+                    <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-warmbrown-muted hover:text-navydeep hover:bg-stonecanvas transition-all">
+                        Home
+                    </button>
+                    <button data-nav="pro" onclick="navigateTo('pro')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-warmbrown-muted hover:text-navydeep hover:bg-stonecanvas transition-all flex items-center gap-1.5">
+                        <span>🛠️</span> Aftësi Pro
+                    </button>
+                    <button data-nav="young" onclick="navigateTo('young')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-warmbrown-muted hover:text-navydeep hover:bg-stonecanvas transition-all flex items-center gap-1.5">
+                        <span>⚡</span> Aftësi Young
+                    </button>
+                    <button data-nav="academy" onclick="navigateTo('academy')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-warmbrown-muted hover:text-navydeep hover:bg-stonecanvas transition-all flex items-center gap-1.5">
+                        <span>🎓</span> Aftësi Academy
+                    </button>
+                    <button data-nav="rent" onclick="navigateTo('rent')" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-warmbrown-muted hover:text-navydeep hover:bg-stonecanvas transition-all flex items-center gap-1.5">
+                        <span>🔑</span> Aftësi Rent
+                    </button>
+                </nav>
+
+                <!-- Preferencat: tema dhe gjuha -->
+                <div class="flex items-center gap-1.5 sm:gap-2" aria-label="Preferencat">
+                    <button id="theme-toggle" type="button" onclick="toggleAftesiTheme()" aria-label="Ndrysho temën" title="Light / Dark"
+                        class="p-2.5 rounded-xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-navydeep transition-colors">
+                        <i id="theme-toggle-icon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+                    <div class="relative">
+                        <button id="language-toggle" type="button" onclick="toggleLanguageMenu()" aria-label="Zgjidh gjuhën" title="Language"
+                            class="p-2.5 rounded-xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-navydeep transition-colors">
+                            <i data-lucide="languages" class="w-4 h-4"></i>
+                        </button>
+                        <div id="language-menu" class="hidden absolute right-0 top-full mt-2 z-50 min-w-36 rounded-xl border border-stoneborder bg-stonesurface p-1.5 shadow-xl">
+                            <button type="button" onclick="setAftesiLanguage('sq')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-stonecanvas">🇦🇱 Shqip</button>
+                            <button type="button" onclick="setAftesiLanguage('en')" class="w-full text-left px-3 py-2 rounded-lg text-sm font-semibold hover:bg-stonecanvas">🇬🇧 English</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Butoni Regjistrohu / Paneli & Hamburger Mobile -->
+                <div class="flex items-center gap-2.5">
+                    <button data-nav="dashboard" onclick="navigateTo('dashboard')" class="nav-cta px-4 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs sm:text-sm font-semibold shadow-sm hover:shadow transition-all flex items-center gap-1.5">
+                        <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+                        <span>Regjistrohu / Paneli</span>
+                    </button>
+
+                    <button onclick="toggleMobileDrawer()" aria-label="Hap menynë" class="lg:hidden p-2.5 rounded-xl bg-stonecanvas hover:bg-stoneborder text-navydeep border border-stoneborder transition-colors">
+                        <i id="mobile-menu-icon" data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drawer / Menyja Mobile -->
+        <div id="mobile-drawer" class="hidden lg:hidden bg-stonesurface border-t border-stoneborder px-4 py-4 space-y-1.5 shadow-lg">
+            <button data-nav="home" onclick="navigateTo('home')" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navydeep hover:bg-stonecanvas flex items-center justify-between">
+                <span>🏠 Home</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-warmbrown-muted"></i>
+            </button>
+            <button data-nav="pro" onclick="navigateTo('pro')" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navydeep hover:bg-stonecanvas flex items-center justify-between">
+                <span>🛠️ Aftësi Pro (Shërbime & Zanate)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-warmbrown-muted"></i>
+            </button>
+            <button data-nav="young" onclick="navigateTo('young')" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navydeep hover:bg-stonecanvas flex items-center justify-between">
+                <span>⚡ Aftësi Young (Punë Fleksibël)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-warmbrown-muted"></i>
+            </button>
+            <button data-nav="academy" onclick="navigateTo('academy')" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navydeep hover:bg-stonecanvas flex items-center justify-between">
+                <span>🎓 Aftësi Academy (Shkolla & Praktika)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-warmbrown-muted"></i>
+            </button>
+            <button data-nav="rent" onclick="navigateTo('rent')" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-semibold text-navydeep hover:bg-stonecanvas flex items-center justify-between">
+                <span>🔑 Aftësi Rent (Qira Veglash & Ambientesh)</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-warmbrown-muted"></i>
+            </button>
+            <div class="pt-2 border-t border-stoneborder">
+                <button data-nav="dashboard" onclick="navigateTo('dashboard')" class="w-full px-4 py-3 rounded-xl bg-burgundy-600 text-white text-sm font-bold flex items-center justify-center gap-2">
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    <span>Regjistrohu / Paneli i Kontrollit</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KONTENIERI KRYESOR I FAQEVE ==================== -->
+    <main class="flex-1">
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 1: HOME                              -->
+        <!-- ========================================================= -->
+        <section id="view-home" class="page-view view-enter">
+            <!-- Hero Section -->
+            <div class="relative overflow-hidden bg-gradient-to-b from-stonesurface via-stonecanvas to-stonecanvas pt-12 pb-16 sm:pt-20 sm:pb-24 border-b border-stoneborder">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-4xl mx-auto text-center">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy-700 text-xs font-semibold mb-6">
+                            <span class="w-2 h-2 rounded-full bg-burgundy-600"></span>
+                            <span>Platformë Digjitale e Zhvilluar për Qytetarë, Biznese & Shkolla</span>
+                        </div>
+
+                        <h1 class="text-4xl sm:text-6xl lg:text-[64px] font-extrabold text-navydeep leading-[1.08] mb-6">
+                            Lidhim aftësitë me mundësitë. <span class="text-burgundy-600">Gjithçka në një platformë.</span>
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-warmbrown-muted max-w-2xl mx-auto leading-relaxed mb-9">
+                            Lidh profesionistët, të rinjtë dhe shkollat profesionale e artizanale me qytetarët dhe bizneset. Lehtëson gjetjen e shërbimeve, punësimin fleksibël, kalimin nga shkolla në tregun e punës dhe sigurimin e mjeteve të punës me kosto të përballueshme.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                            <button onclick="navigateTo('pro')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-burgundy-600 hover:bg-burgundy-700 text-white font-bold text-sm sm:text-base shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2">
+                                <span>Eksploro Shërbimet</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="navigateTo('dashboard')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-navydeep hover:bg-navymid text-stonesurface font-bold text-sm sm:text-base border border-navymid shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-warmbrown-sand"></i>
+                                <span>Ofro Aftësitë / Regjistrohu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problematika dhe Zgjidhja -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-5">
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600 block">Ideja & Problematika</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-navydeep leading-tight">
+                            Nga vështirësia për të gjetur mjeshtrin e duhur, tek hapi i parë në tregun e punës.
+                        </h2>
+                        <p class="text-warmbrown-muted text-sm sm:text-base leading-relaxed">
+                            Qytetarët dhe bizneset shpesh humbasin kohë duke kërkuar profesionistë të disponueshëm ose staf fleksibël, ndërsa të rinjtë dhe nxënësit e shkollave profesionale përballen me barriera në hyrje të tregut apo kosto të lartë fillestare për vegla e pajisje.
+                        </p>
+                        <div class="p-5 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-navydeep text-stonesurface flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="shield-check" class="w-5 h-5 text-warmbrown-sand"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navydeep text-sm sm:text-base">Zgjidhja e integruar "aftësi."</h3>
+                                    <p class="text-xs sm:text-sm text-warmbrown-muted mt-1 leading-relaxed">
+                                        Një mjedis i vetëm me rezervime të qarta, angazhime disaorëshe, punime të mbikëqyrura nga shkollat dhe qira të përballueshme mjetesh me mbrojtje pagese Escrow.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                            <div class="text-2xl mb-2">🏠</div>
+                            <h4 class="font-bold text-navydeep text-base mb-1">Qytetarët & Bizneset</h4>
+                            <p class="text-xs text-warmbrown-muted leading-relaxed">Gjejnë shpejt mjeshtër, ndihmë me orë, produkte artizanale dhe pajisje pa blerje të shtrenjta.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                            <div class="text-2xl mb-2">🛠️</div>
+                            <h4 class="font-bold text-navydeep text-base mb-1">Profesionistët & Pronarët</h4>
+                            <p class="text-xs text-warmbrown-muted leading-relaxed">Fitojnë porosi të strukturuara dhe japin me qira vegla apo ambiente pune të papërdorura.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                            <div class="text-2xl mb-2">⚡</div>
+                            <h4 class="font-bold text-navydeep text-base mb-1">Të Rinjtë & Nxënësit</h4>
+                            <p class="text-xs text-warmbrown-muted leading-relaxed">Kthejnë talentin dhe kohën e lirë në të ardhura, praktika reale dhe portofol të vërtetuar.</p>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                            <div class="text-2xl mb-2">🎓</div>
+                            <h4 class="font-bold text-navydeep text-base mb-1">Shkollat Profesionale</h4>
+                            <p class="text-xs text-warmbrown-muted leading-relaxed">Promovojnë degët, verifikojnë kompetencat dhe lidhin nxënësit me klientët e parë.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Katër Shtyllat Kryesore (Karta Navigimi) -->
+            <div class="bg-stonesurface border-y border-stoneborder py-16 sm:py-24">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600 block mb-2">Katër Shtyllat Kryesore</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold text-navydeep">Zgjidh seksionin e dedikuar</h2>
+                        <p class="text-sm sm:text-base text-warmbrown-muted mt-2">Çdo shtyllë ka faqen, filtrat dhe veprimet e veta të specializuara.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Shtylla 1: Aftësi Pro -->
+                        <button onclick="navigateTo('pro')" class="text-left p-7 sm:p-8 rounded-3xl bg-stonecanvas hover:bg-stonesurface border border-stoneborder hover:border-burgundy-600 shadow-card hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-2xl">🛠️</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 border border-burgundy-100 px-3 py-1 rounded-full">Shtylla 01</span>
+                                </div>
+                                <h3 class="text-2xl font-display font-extrabold text-navydeep mb-2 group-hover:text-burgundy-600 transition-colors">AFTËSI PRO</h3>
+                                <p class="text-sm text-warmbrown-muted leading-relaxed mb-4">
+                                    Rezervim shërbimesh nga elektricistë, hidraulikë, mekanikë, marangozë, bojaxhinj, rrobaqepës, kopshtarë, teknikë dhe artizanë.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-stoneborder flex items-center justify-between text-sm font-bold text-burgundy-600">
+                                <span>Hap faqen Aftësi Pro</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </button>
+
+                        <!-- Shtylla 2: Aftësi Young -->
+                        <button onclick="navigateTo('young')" class="text-left p-7 sm:p-8 rounded-3xl bg-stonecanvas hover:bg-stonesurface border border-stoneborder hover:border-navydeep shadow-card hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-navydeep text-stonesurface flex items-center justify-center text-2xl">⚡</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-navydeep bg-stonecanvas border border-stoneborder px-3 py-1 rounded-full">Shtylla 02</span>
+                                </div>
+                                <h3 class="text-2xl font-display font-extrabold text-navydeep mb-2 group-hover:text-burgundy-600 transition-colors">AFTËSI YOUNG</h3>
+                                <p class="text-sm text-warmbrown-muted leading-relaxed mb-4">
+                                    Punësim part-time sipas talenteve dhe kohës së lirë: Content & Media, modeling dhe promovim, muzikë, art & dizajn, sport, kujdes për kafshët, babysitting, evente & parkim, plus funksioni <strong>"Jam i lirë sot"</strong>.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-stoneborder flex items-center justify-between text-sm font-bold text-navydeep">
+                                <span>Hap faqen Aftësi Young</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </button>
+
+                        <!-- Shtylla 3: Aftësi Academy -->
+                        <button onclick="navigateTo('academy')" class="text-left p-7 sm:p-8 rounded-3xl bg-stonecanvas hover:bg-stonesurface border border-stoneborder hover:border-burgundy-600 shadow-card hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-burgundy-50 border border-burgundy-100 flex items-center justify-center text-2xl">🎓</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-burgundy-700 bg-burgundy-50 border border-burgundy-100 px-3 py-1 rounded-full">Shtylla 03</span>
+                                </div>
+                                <h3 class="text-2xl font-display font-extrabold text-navydeep mb-2 group-hover:text-burgundy-600 transition-colors">AFTËSI ACADEMY</h3>
+                                <p class="text-sm text-warmbrown-muted leading-relaxed mb-4">
+                                    Shkollat profesionale dhe artizanale promovojnë programet, punimet dhe produktet e nxënësve, verifikojnë kompetencat, organizojnë praktika, mentorim dhe porosi të mbikëqyrura.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-stoneborder flex items-center justify-between text-sm font-bold text-burgundy-600">
+                                <span>Hap faqen Aftësi Academy</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </button>
+
+                        <!-- Shtylla 4: Aftësi Rent -->
+                        <button onclick="navigateTo('rent')" class="text-left p-7 sm:p-8 rounded-3xl bg-stonecanvas hover:bg-stonesurface border border-stoneborder hover:border-navydeep shadow-card hover:shadow-card-hover transition-all group flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="w-12 h-12 rounded-2xl bg-navydeep text-stonesurface flex items-center justify-center text-2xl">🔑</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-navydeep bg-stonecanvas border border-stoneborder px-3 py-1 rounded-full">Shtylla 04</span>
+                                </div>
+                                <h3 class="text-2xl font-display font-extrabold text-navydeep mb-2 group-hover:text-burgundy-600 transition-colors">AFTËSI RENT</h3>
+                                <p class="text-sm text-warmbrown-muted leading-relaxed mb-4">
+                                    Marrje me qira e veglave, pajisjeve dhe ambienteve të punës nga profesionistë, biznese ose shkolla të autorizuara, për të reduktuar kapitalin fillestar.
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-stoneborder flex items-center justify-between text-sm font-bold text-navydeep">
+                                <span>Hap faqen Aftësi Rent</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Përfitimet sipas Grupit + Footer CTA -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                    <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy-600">Për Qytetarët & Bizneset</span>
+                        <h3 class="text-lg font-bold text-navydeep mt-1.5 mb-2">Shpejtësi, cilësi dhe kosto të kontrolluar</h3>
+                        <p class="text-sm text-warmbrown-muted leading-relaxed">Rezervoni mjeshtër të verifikuar, gjeni ndihmë disaorëshe sot, porositni punime të mbikëqyrura dhe merrni pajisje me qira.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-navydeep">Për Profesionistët</span>
+                        <h3 class="text-lg font-bold text-navydeep mt-1.5 mb-2">Më shumë porosi & të ardhura shtesë nga qiraja</h3>
+                        <p class="text-sm text-warmbrown-muted leading-relaxed">Menaxhoni oraret, prezantoni punimet "Para & Pas" dhe jepni me qira vegla ose hapësira pune kur nuk i përdorni.</p>
+                    </div>
+                    <div class="p-6 rounded-2xl bg-stonesurface border border-stoneborder shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-burgundy-700">Për Të Rinjtë & Nxënësit</span>
+                        <h3 class="text-lg font-bold text-navydeep mt-1.5 mb-2">Fitim i ndershëm & kalim i sigurt në punë</h3>
+                        <p class="text-sm text-warmbrown-muted leading-relaxed">Angazhohuni sipas kohës së lirë, aktivizoni "Jam i lirë sot" dhe fitoni praktika e kompetenca të verifikuara nga shkolla.</p>
+                    </div>
+                </div>
+
+                <!-- Banner Thirrje për Veprim -->
+                <div class="rounded-3xl bg-navydeep text-stonesurface p-8 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl border border-navymid">
+                    <div class="max-w-2xl">
+                        <span class="text-xs font-bold uppercase tracking-widest text-warmbrown-sand">Gati për të nisur?</span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold mt-1.5 text-white">Bëhu pjesë e rrjetit të aftësive dhe mundësive.</h2>
+                        <p class="text-sm sm:text-base text-stonecanvas/85 mt-2">Krijo profilin tënd si klient, profesionist, i ri, shkollë profesionale ose qiradhënës pajisjesh.</p>
+                    </div>
+                    <button onclick="navigateTo('dashboard')" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-burgundy-600 hover:bg-burgundy-700 text-white font-bold text-sm sm:text-base shrink-0 transition-all flex items-center justify-center gap-2 shadow-md">
+                        <span>Regjistrohu / Hap Panelin</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 2: AFTËSI PRO                                       -->
+        <!-- ========================================================= -->
+        <section id="view-pro" class="page-view view-enter hidden">
+            <div class="bg-stonesurface border-b border-stoneborder py-10 sm:py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">
+                                <span>🛠️</span>
+                                <span>AFTËSI PRO • SHËRBIME & ZANATE</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold text-navydeep">Profesionistë dhe artizanë të verifikuar</h1>
+                            <p class="text-sm sm:text-base text-warmbrown-muted mt-2 max-w-2xl">
+                                Rezervo shërbime nga elektricistë, hidraulikë, mekanikë, marangozë, bojaxhinj, rrobaqepës, kopshtarë, teknikë dhe artizanë me pagesë të mbrojtur Escrow.
+                            </p>
+                        </div>
+                        <button onclick="navigateTo('dashboard')" class="self-start md:self-auto px-5 py-2.5 rounded-xl bg-burgundy-50 hover:bg-burgundy-100 text-burgundy-700 border border-burgundy-100 text-xs sm:text-sm font-bold transition-colors">
+                            + Regjistrohu si Mjeshtër
+                        </button>
+                    </div>
+
+                    <!-- Filtrat e Aftësi Pro -->
+                    <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-stonecanvas border border-stoneborder grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Zanati</label>
+                            <select id="pro-filter-trade" onchange="renderProPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha zanatet</option>
+                                <option value="Elektricist">Elektricist</option>
+                                <option value="Hidraulik">Hidraulik</option>
+                                <option value="Mekanik">Mekanik</option>
+                                <option value="Marangoz">Marangoz</option>
+                                <option value="Bojaxhi">Bojaxhi</option>
+                                <option value="Rrobaqepës">Rrobaqepës</option>
+                                <option value="Kopshtar">Kopshtar</option>
+                                <option value="Teknik">Teknik</option>
+                                <option value="Artizan">Artizan</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Qyteti</label>
+                            <select id="pro-filter-city" onchange="renderProPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha qytetet</option>
+                                <option value="Bajram Curri">Bajram Curri</option>
+                                <option value="Bajzë">Bajzë</option>
+                                <option value="Ballsh">Ballsh</option>
+                                <option value="Berat">Berat</option>
+                                <option value="Bilisht">Bilisht</option>
+                                <option value="Bulqizë">Bulqizë</option>
+                                <option value="Burrel">Burrel</option>
+                                <option value="Cërrik">Cërrik</option>
+                                <option value="Çorovodë">Çorovodë</option>
+                                <option value="Delvinë">Delvinë</option>
+                                <option value="Divjakë">Divjakë</option>
+                                <option value="Durrës">Durrës</option>
+                                <option value="Elbasan">Elbasan</option>
+                                <option value="Ersekë">Ersekë</option>
+                                <option value="Fier">Fier</option>
+                                <option value="Fierzë">Fierzë</option>
+                                <option value="Finiq">Finiq</option>
+                                <option value="Fushë-Arrëz">Fushë-Arrëz</option>
+                                <option value="Fushë-Krujë">Fushë-Krujë</option>
+                                <option value="Gjirokastër">Gjirokastër</option>
+                                <option value="Gramsh">Gramsh</option>
+                                <option value="Himarë">Himarë</option>
+                                <option value="Kamëz">Kamëz</option>
+                                <option value="Kavajë">Kavajë</option>
+                                <option value="Këlcyrë">Këlcyrë</option>
+                                <option value="Klos">Klos</option>
+                                <option value="Konispol">Konispol</option>
+                                <option value="Koplik">Koplik</option>
+                                <option value="Korçë">Korçë</option>
+                                <option value="Krastë">Krastë</option>
+                                <option value="Krujë">Krujë</option>
+                                <option value="Krumë">Krumë</option>
+                                <option value="Kuçovë">Kuçovë</option>
+                                <option value="Kukës">Kukës</option>
+                                <option value="Laç">Laç</option>
+                                <option value="Leskovik">Leskovik</option>
+                                <option value="Libohovë">Libohovë</option>
+                                <option value="Librazhd">Librazhd</option>
+                                <option value="Lushnjë">Lushnjë</option>
+                                <option value="Maliq">Maliq</option>
+                                <option value="Mamurras">Mamurras</option>
+                                <option value="Manëz">Manëz</option>
+                                <option value="Memaliaj">Memaliaj</option>
+                                <option value="Milot">Milot</option>
+                                <option value="Orikum">Orikum</option>
+                                <option value="Patos">Patos</option>
+                                <option value="Peqin">Peqin</option>
+                                <option value="Përmet">Përmet</option>
+                                <option value="Peshkopi">Peshkopi</option>
+                                <option value="Pogradec">Pogradec</option>
+                                <option value="Poliçan">Poliçan</option>
+                                <option value="Pukë">Pukë</option>
+                                <option value="Rrëshen">Rrëshen</option>
+                                <option value="Rubik">Rubik</option>
+                                <option value="Sarandë">Sarandë</option>
+                                <option value="Selenicë">Selenicë</option>
+                                <option value="Shëngjin">Shëngjin</option>
+                                <option value="Shijak">Shijak</option>
+                                <option value="Shkodër">Shkodër</option>
+                                <option value="Sukth">Sukth</option>
+                                <option value="Tepelenë">Tepelenë</option>
+                                <option value="Tiranë">Tiranë</option>
+                                <option value="Ura Vajgurore">Ura Vajgurore</option>
+                                <option value="Vau i Dejës">Vau i Dejës</option>
+                                <option value="Vlorë">Vlorë</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Disponueshmëria</label>
+                            <select id="pro-filter-avail" onchange="renderProPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Çdo disponueshmëri</option>
+                                <option value="Sot">Sot</option>
+                                <option value="Me rezervim">Me rezervim</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Verifikim & Vlerësim</label>
+                            <select id="pro-filter-verified" onchange="renderProPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjithë profesionistët</option>
+                                <option value="verified">Vetëm të verifikuarit 4.3 e sipër</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <button onclick="resetProFilters()" class="w-full py-2.5 px-4 rounded-xl bg-stonesurface hover:bg-stoneborder/60 text-warmbrown-muted hover:text-navydeep border border-stoneborder text-xs font-bold transition-colors">
+                                Pastro Filtrat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista e Profesionistëve -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="pro-results-count" class="text-lg sm:text-xl font-bold text-navydeep">Duke ngarkuar...</h2>
+                    <span class="text-xs font-semibold text-navydeep bg-stonesurface px-3 py-1 rounded-full border border-stoneborder">
+                        🔒 Pagesë e mbrojtur Escrow
+                    </span>
+                </div>
+                <div id="pro-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 3: AFTËSI YOUNG                                     -->
+        <!-- ========================================================= -->
+        <section id="view-young" class="page-view view-enter hidden">
+            <div class="bg-stonesurface border-b border-stoneborder py-10 sm:py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">
+                                <span>⚡</span>
+                                <span>AFTËSI YOUNG • PUNË FLEKSIBËL & TALENTE</span>
+                            </div>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold text-navydeep">Energjia dhe talenti i të rinjve</h1>
+                            <p class="text-sm sm:text-base text-warmbrown-muted mt-2 max-w-2xl">
+                                Punësim part-time në Content & Media, modeling & promovim, muzikë, art & dizajn, sport, kujdes për kafshët, babysitting, asistencë në evente & parkim.
+                            </p>
+                        </div>
+
+                        <!-- Toggle Promovues: JAM I LIRË SOT -->
+                        <button id="young-free-toggle" onclick="toggleYoungFreeFilter()" class="px-5 py-4 rounded-2xl border-2 border-burgundy-600 bg-burgundy-50 text-burgundy-700 font-bold text-sm flex items-center gap-3 shadow-sm hover:shadow transition-all self-start lg:self-auto">
+                            <span class="relative flex h-3.5 w-3.5">
+                                <span class="live-ring absolute inline-flex h-full w-full rounded-full bg-burgundy-600 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-burgundy-600"></span>
+                            </span>
+                            <span>🟢 I DISPONUESHËM SOT</span>
+                        </button>
+                    </div>
+
+                    <!-- Filtrat e Aftësi Young -->
+                    <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-stonecanvas border border-stoneborder grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Kategoria e Talentit</label>
+                            <select id="young-filter-cat" onchange="renderYoungPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha kategoritë</option>
+                                <option value="Content & Media">Content & Media</option>
+                                <option value="Modeling & Promovim">Modeling & Promovim</option>
+                                <option value="Muzikë">Muzikë</option>
+                                <option value="Art & Dizajn">Art & Dizajn</option>
+                                <option value="Sport">Sport</option>
+                                <option value="Kujdes për kafshët">Kujdes për kafshët</option>
+                                <option value="Babysitting">Babysitting</option>
+                                <option value="Evente & Parkim">Evente & Parkim</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Qyteti</label>
+                            <select id="young-filter-city" onchange="renderYoungPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha qytetet</option>
+                                <option value="Bajram Curri">Bajram Curri</option>
+                                <option value="Bajzë">Bajzë</option>
+                                <option value="Ballsh">Ballsh</option>
+                                <option value="Berat">Berat</option>
+                                <option value="Bilisht">Bilisht</option>
+                                <option value="Bulqizë">Bulqizë</option>
+                                <option value="Burrel">Burrel</option>
+                                <option value="Cërrik">Cërrik</option>
+                                <option value="Çorovodë">Çorovodë</option>
+                                <option value="Delvinë">Delvinë</option>
+                                <option value="Divjakë">Divjakë</option>
+                                <option value="Durrës">Durrës</option>
+                                <option value="Elbasan">Elbasan</option>
+                                <option value="Ersekë">Ersekë</option>
+                                <option value="Fier">Fier</option>
+                                <option value="Fierzë">Fierzë</option>
+                                <option value="Finiq">Finiq</option>
+                                <option value="Fushë-Arrëz">Fushë-Arrëz</option>
+                                <option value="Fushë-Krujë">Fushë-Krujë</option>
+                                <option value="Gjirokastër">Gjirokastër</option>
+                                <option value="Gramsh">Gramsh</option>
+                                <option value="Himarë">Himarë</option>
+                                <option value="Kamëz">Kamëz</option>
+                                <option value="Kavajë">Kavajë</option>
+                                <option value="Këlcyrë">Këlcyrë</option>
+                                <option value="Klos">Klos</option>
+                                <option value="Konispol">Konispol</option>
+                                <option value="Koplik">Koplik</option>
+                                <option value="Korçë">Korçë</option>
+                                <option value="Krastë">Krastë</option>
+                                <option value="Krujë">Krujë</option>
+                                <option value="Krumë">Krumë</option>
+                                <option value="Kuçovë">Kuçovë</option>
+                                <option value="Kukës">Kukës</option>
+                                <option value="Laç">Laç</option>
+                                <option value="Leskovik">Leskovik</option>
+                                <option value="Libohovë">Libohovë</option>
+                                <option value="Librazhd">Librazhd</option>
+                                <option value="Lushnjë">Lushnjë</option>
+                                <option value="Maliq">Maliq</option>
+                                <option value="Mamurras">Mamurras</option>
+                                <option value="Manëz">Manëz</option>
+                                <option value="Memaliaj">Memaliaj</option>
+                                <option value="Milot">Milot</option>
+                                <option value="Orikum">Orikum</option>
+                                <option value="Patos">Patos</option>
+                                <option value="Peqin">Peqin</option>
+                                <option value="Përmet">Përmet</option>
+                                <option value="Peshkopi">Peshkopi</option>
+                                <option value="Pogradec">Pogradec</option>
+                                <option value="Poliçan">Poliçan</option>
+                                <option value="Pukë">Pukë</option>
+                                <option value="Rrëshen">Rrëshen</option>
+                                <option value="Rubik">Rubik</option>
+                                <option value="Sarandë">Sarandë</option>
+                                <option value="Selenicë">Selenicë</option>
+                                <option value="Shëngjin">Shëngjin</option>
+                                <option value="Shijak">Shijak</option>
+                                <option value="Shkodër">Shkodër</option>
+                                <option value="Sukth">Sukth</option>
+                                <option value="Tepelenë">Tepelenë</option>
+                                <option value="Tiranë">Tiranë</option>
+                                <option value="Ura Vajgurore">Ura Vajgurore</option>
+                                <option value="Vau i Dejës">Vau i Dejës</option>
+                                <option value="Vlorë">Vlorë</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Kërko shërbim ose aftësi</label>
+                            <input id="young-filter-search" type="text" oninput="renderYoungPage()" placeholder="p.sh. Video, Montazh, Kitarë, Parkim..." class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-medium text-navydeep focus:outline-none focus:border-burgundy-600">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lista e Talenteve -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 id="young-results-count" class="text-lg sm:text-xl font-bold text-navydeep">Duke ngarkuar...</h2>
+                    <span class="text-xs font-semibold text-warmbrown-muted">Angazhime fleksibël me orë ose projekt</span>
+                </div>
+                <div id="young-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 4: AFTËSI ACADEMY                                   -->
+        <!-- ========================================================= -->
+        <section id="view-academy" class="page-view view-enter hidden">
+            <div class="bg-stonesurface border-b border-stoneborder py-10 sm:py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">
+                        <span>🎓</span>
+                        <span>AFTËSI ACADEMY • SHKOLLA PROFESIONALE & ARTIZANALE</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-navydeep">Ura lidhëse mes shkollës dhe tregut të punës</h1>
+                    <p class="text-sm sm:text-base text-warmbrown-muted mt-2 max-w-3xl">
+                        Shkollat profesionale dhe artizanale promovojnë programet, punimet dhe produktet e nxënësve, verifikojnë kompetencat dhe organizojnë praktika e porosi të mbikëqyrura.
+                    </p>
+
+                    <!-- 3 Nën-skeda të organizuara -->
+                    <div class="mt-8 flex flex-wrap gap-2.5 border-t border-stoneborder pt-6">
+                        <button data-acad-tab="products" onclick="switchAcademyTab('products')" class="acad-tab px-4 py-2.5 rounded-xl bg-burgundy-600 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                            Katalogu i Produkteve & Punimeve
+                        </button>
+                        <button data-acad-tab="interns" onclick="switchAcademyTab('interns')" class="acad-tab px-4 py-2.5 rounded-xl bg-stonecanvas hover:bg-stoneborder/70 text-navydeep text-xs sm:text-sm font-semibold border border-stoneborder transition-all">
+                            Kërko Praktikantë
+                        </button>
+                        <button data-acad-tab="schools" onclick="switchAcademyTab('schools')" class="acad-tab px-4 py-2.5 rounded-xl bg-stonecanvas hover:bg-stoneborder/70 text-navydeep text-xs sm:text-sm font-semibold border border-stoneborder transition-all">
+                            Shkollat & Programet
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <!-- Nën-pamja 1: Katalogu i Produkteve & Punimeve -->
+                <div id="acad-panel-products" class="acad-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+                <!-- Nën-pamja 2: Kërko Praktikantë -->
+                <div id="acad-panel-interns" class="acad-panel hidden space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-stonesurface p-4 rounded-2xl border border-stoneborder">
+                        <div class="text-sm font-semibold text-navydeep">Filtro nxënësit sipas degës profesionale:</div>
+                        <select id="intern-track-filter" onchange="renderAcademyInterns()" class="px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none">
+                            <option value="all">Të gjitha degët</option>
+                            <option value="Teknologji Informacioni">Teknologji Informacioni</option>
+                            <option value="Mekanikë">Mekanikë</option>
+                            <option value="Hoteleri-Turizëm">Hoteleri-Turizëm</option>
+                            <option value="Rrobaqepësi">Rrobaqepësi</option>
+                        </select>
+                    </div>
+                    <div id="acad-interns-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+                </div>
+
+                <!-- Nën-pamja 3: Shkollat & Programet -->
+                <div id="acad-panel-schools" class="acad-panel hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 5: AFTËSI RENT                                      -->
+        <!-- ========================================================= -->
+        <section id="view-rent" class="page-view view-enter hidden">
+            <div class="bg-stonesurface border-b border-stoneborder py-10 sm:py-14">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-burgundy-50 border border-burgundy-100 text-burgundy-700 text-xs font-bold mb-3">
+                        <span>🔑</span>
+                        <span>AFTËSI RENT • MJETE & AMBIENTE ME QIRA</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-navydeep">Vegla, pajisje dhe ambiente pune me qira</h1>
+                    <p class="text-sm sm:text-base text-warmbrown-muted mt-2 max-w-2xl">
+                        Merr me qira nga profesionistë, biznese ose shkolla të autorizuara për të reduktuar kapitalin fillestar dhe për të punuar me pajisje të certifikuara.
+                    </p>
+
+                    <!-- Filtrat e Aftësi Rent -->
+                    <div class="mt-8 p-4 sm:p-5 rounded-2xl bg-stonecanvas border border-stoneborder grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Lloji i Asetit</label>
+                            <select id="rent-filter-type" onchange="renderRentPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha asetet</option>
+                                <option value="Vegla ndërtimi/elektrike">Vegla ndërtimi/elektrike</option>
+                                <option value="Pajisje media">Pajisje media</option>
+                                <option value="Pajisje artizanale">Pajisje artizanale</option>
+                                <option value="Ambiente pune">Ambiente pune</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Kohëzgjatja e Qirasë</label>
+                            <select id="rent-filter-duration" onchange="renderRentPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjitha afatet</option>
+                                <option value="Me orë">Me orë</option>
+                                <option value="Ditore">Ditore</option>
+                                <option value="Javore">Javore</option>
+                                <option value="Mujore">Mujore</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-[11px] font-bold uppercase tracking-wider text-warmbrown-muted mb-1.5">Lloji i Pronarit</label>
+                            <select id="rent-filter-owner" onchange="renderRentPage()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonesurface border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                <option value="all">Të gjithë pronarët</option>
+                                <option value="Profesionist">Profesionist</option>
+                                <option value="Biznes">Biznes</option>
+                                <option value="Shkollë e autorizuar">Shkollë e autorizuar</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <div id="rent-results-count" class="text-lg sm:text-xl font-bold text-navydeep mb-6">Duke ngarkuar...</div>
+                <div id="rent-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- FAQJA 6: REGJISTROHU / PANELI                            -->
+        <!-- ========================================================= -->
+        <section id="view-dashboard" class="page-view view-enter hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+                <!-- Kryerreshti & Ndërruesi i Rolit -->
+                <div class="bg-stonesurface rounded-3xl p-6 sm:p-8 border border-stoneborder shadow-card mb-8">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-burgundy-600">Regjistrim & Panel Interaktiv</span>
+                            <h1 class="text-3xl sm:text-4xl font-extrabold text-navydeep mt-1">Menaxho rolin dhe profilin tënd</h1>
+                            <p class="text-sm text-warmbrown-muted mt-1.5">Kalo mes modalitetit <strong>Klient / Blerës</strong> dhe <strong>Ofrues Shërbimi / Qiradhënës</strong> ose krijo një llogari të re.</p>
+                        </div>
+
+                        <div class="inline-flex bg-stonecanvas p-1.5 rounded-2xl border border-stoneborder self-start">
+                            <button id="mode-btn-client" onclick="setWorkspaceMode('client')" class="px-4 py-2.5 rounded-xl bg-navydeep text-stonesurface font-bold text-xs sm:text-sm shadow-sm transition-all">
+                                Klient / Blerës
+                            </button>
+                            <button id="mode-btn-provider" onclick="setWorkspaceMode('provider')" class="px-4 py-2.5 rounded-xl text-warmbrown-muted hover:text-navydeep font-bold text-xs sm:text-sm transition-all">
+                                Ofrues Shërbimi / Qiradhënës
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layout dy-kolonësh: Formular Regjistrimi Adaptiv + Panel Kontrolli Live -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Kolona 1: Formular Regjistrimi Adaptiv (7 cols) -->
+                    <div class="lg:col-span-7 bg-stonesurface rounded-3xl p-6 sm:p-8 border border-stoneborder shadow-card">
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-navydeep mb-2">Formular Regjistrimi Adaptiv</h2>
+                        <p class="text-xs sm:text-sm text-warmbrown-muted mb-6">Zgjidh llojin e profilit për të përshtatur fushat e regjistrimit:</p>
+
+                        <!-- Përzgjedhësi i Llojit të Profilit -->
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 mb-6">
+                            <button type="button" data-profile="citizen" onclick="selectRegistrationProfile('citizen')" class="reg-profile-btn p-3 rounded-2xl border-2 border-burgundy-600 bg-burgundy-50/70 text-left transition-all">
+                                <div class="text-lg mb-1">🏠</div>
+                                <div class="text-xs font-bold text-navydeep">Qytetar / Biznes</div>
+                            </button>
+                            <button type="button" data-profile="pro" onclick="selectRegistrationProfile('pro')" class="reg-profile-btn p-3 rounded-2xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-left transition-all">
+                                <div class="text-lg mb-1">🛠️</div>
+                                <div class="text-xs font-bold text-navydeep">Profesionist Pro</div>
+                            </button>
+                            <button type="button" data-profile="young" onclick="selectRegistrationProfile('young')" class="reg-profile-btn p-3 rounded-2xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-left transition-all">
+                                <div class="text-lg mb-1">⚡</div>
+                                <div class="text-xs font-bold text-navydeep">Talent Young</div>
+                            </button>
+                            <button type="button" data-profile="school" onclick="selectRegistrationProfile('school')" class="reg-profile-btn p-3 rounded-2xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-left transition-all">
+                                <div class="text-lg mb-1">🎓</div>
+                                <div class="text-xs font-bold text-navydeep">Shkollë Prof.</div>
+                            </button>
+                            <button type="button" data-profile="owner" onclick="selectRegistrationProfile('owner')" class="reg-profile-btn p-3 rounded-2xl border border-stoneborder bg-stonecanvas hover:bg-stonesurface text-left transition-all col-span-2 sm:col-span-2">
+                                <div class="text-lg mb-1">🔑</div>
+                                <div class="text-xs font-bold text-navydeep">Qiradhënës Pajisjesh / Ambientesh</div>
+                            </button>
+                        </div>
+
+                        <form onsubmit="handleRegistrationSubmit(event)" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label id="reg-name-label" class="block text-xs font-bold text-navydeep mb-1.5">Emri i Plotë / Emri i Biznesit</label>
+                                    <input id="reg-name-input" type="text" required placeholder="p.sh. Arta Hysa ose Studio Rozafa" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-medium text-navydeep focus:outline-none focus:border-burgundy-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-navydeep mb-1.5">Qyteti</label>
+                                    <select id="reg-city-input" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-semibold text-navydeep focus:outline-none focus:border-burgundy-600">
+                                        <option>Shkodër</option>
+                                        <option>Tiranë</option>
+                                        <option>Durrës</option>
+                                        <option>Vlorë</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Fusha Shtesë Adaptive -->
+                            <div id="reg-adaptive-fields" class="space-y-4"></div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold text-navydeep mb-1.5">Numri i Telefonit</label>
+                                    <input type="tel" required placeholder="+355 69 000 000" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep focus:outline-none focus:border-burgundy-600">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-navydeep mb-1.5">Email</label>
+                                    <input type="email" required placeholder="kontakt@shembull.al" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep focus:outline-none focus:border-burgundy-600">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-burgundy-600 hover:bg-burgundy-700 text-white font-bold text-sm shadow-md transition-all">
+                                Përfundo Regjistrimin
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Kolona 2: Paneli Interaktiv Live (5 cols) -->
+                    <div class="lg:col-span-5 bg-stonesurface rounded-3xl p-6 sm:p-8 border border-stoneborder shadow-card space-y-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span id="dash-role-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-navydeep text-stonesurface">
+                                    Modaliteti: Klient / Blerës
+                                </span>
+                                <h2 class="text-xl font-extrabold text-navydeep mt-2">Paneli Live i Përdoruesit</h2>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-stonecanvas border border-stoneborder flex items-center justify-center text-burgundy-600">
+                                <i data-lucide="wallet" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <!-- Statusi i disponueshmërisë -->
+                        <div class="p-4 rounded-2xl bg-stonecanvas border border-stoneborder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-sm font-bold text-navydeep flex items-center gap-2">
+                                    <span id="dash-free-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                                    <span>Disponueshmëria ime</span>
+                                </div>
+                                <p id="dash-free-desc" class="text-xs text-warmbrown-muted mt-0.5">Profili yt shfaqet si i disponueshëm sot</p>
+                            </div>
+                            <select id="dash-availability" onchange="setDashboardAvailability(this.value)" class="w-full sm:w-auto min-w-52 px-3 py-2 rounded-xl border border-stoneborder bg-stonesurface text-sm font-bold text-navydeep">
+                                <option value="today" selected>🟢 I disponueshëm sot</option>
+                                <option value="booking">🟡 I disponueshëm me rezervim</option>
+                                <option value="unavailable">🔴 Nuk jam i disponueshëm</option>
+                            </select>
+                        </div>
+
+                        <!-- Bilanci Escrow -->
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="p-4 rounded-2xl bg-stonecanvas border border-stoneborder">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-burgundy-700">Pagesa të mbrojtura</div>
+                                <div id="dash-escrow-balance" class="text-2xl font-display font-extrabold text-navydeep mt-1">14,500 Lekë</div>
+                                <div class="text-[11px] text-warmbrown-muted mt-0.5">Në pritje të përfundimit të marrëveshjes</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-stonecanvas border border-stoneborder">
+                                <div class="text-[11px] font-bold uppercase tracking-wider text-navydeep">Listime Aktive</div>
+                                <div id="dash-active-listings" class="text-2xl font-display font-extrabold text-navydeep mt-1">2</div>
+                                <div class="text-[11px] text-warmbrown-muted mt-0.5">Shërbime / Qira / Kërkesa</div>
+                            </div>
+                        </div>
+
+                        <!-- Menaxhimi i Listimeve -->
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <h3 class="text-sm font-bold text-navydeep">Listimet & Aktiviteti Im</h3>
+                                <button onclick="addQuickListing()" class="text-xs font-bold text-burgundy-600 hover:text-burgundy-700">+ Shto Listim të Shpejtë</button>
+                            </div>
+                            <ul id="dash-listings-list" class="space-y-2.5">
+                                <li class="p-3.5 rounded-xl bg-stonecanvas border border-stoneborder flex items-center justify-between text-xs">
+                                    <div class="min-w-0 pr-2">
+                                        <div class="font-bold text-navydeep">Instalime Elektrike & Ndriçim</div>
+                                        <div class="text-warmbrown-muted">Aftësi Pro • Shkodër • 1,500 Lekë/orë</div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="px-2.5 py-1 rounded-full bg-burgundy-50 text-burgundy-700 border border-burgundy-100 font-bold">Aktiv</span>
+                                        <button type="button" onclick="removeDashboardListing(this)" aria-label="Fshi listimin Instalime Elektrike & Ndriçim" title="Fshi listimin" class="w-9 h-9 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </li>
+                                <li class="p-3.5 rounded-xl bg-stonecanvas border border-stoneborder flex items-center justify-between text-xs">
+                                    <div class="min-w-0 pr-2">
+                                        <div class="font-bold text-navydeep">Qira Trapano SDS-Plus</div>
+                                        <div class="text-warmbrown-muted">Aftësi Rent • Ditore • 1,200 Lekë/ditë</div>
+                                    </div>
+                                    <div class="flex items-center gap-2 shrink-0">
+                                        <span class="px-2.5 py-1 rounded-full bg-navydeep text-stonesurface font-bold">I lirë</span>
+                                        <button type="button" onclick="removeDashboardListing(this)" aria-label="Fshi listimin Qira Trapano SDS-Plus" title="Fshi listimin" class="w-9 h-9 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navydeep text-stonesurface border-t border-navymid py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-stonecanvas/80">
+            <div class="flex items-center gap-2">
+                <span class="font-display font-extrabold text-lg text-white">aftësi<span class="text-warmbrown-sand">.</span></span>
+                <span>— Lidhim aftësitë me mundësitë.</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-4 font-semibold">
+                <button onclick="navigateTo('pro')" class="hover:text-white transition-colors">Aftësi Pro</button>
+                <button onclick="navigateTo('young')" class="hover:text-white transition-colors">Aftësi Young</button>
+                <button onclick="navigateTo('academy')" class="hover:text-white transition-colors">Aftësi Academy</button>
+                <button onclick="navigateTo('rent')" class="hover:text-white transition-colors">Aftësi Rent</button>
+                <button onclick="navigateTo('dashboard')" class="hover:text-white transition-colors">Paneli</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODALET INTERAKTIVE ==================== -->
+    <!-- 1. Modal Rezervimi / Porosie / Qiraje me Escrow -->
+    <div id="action-modal" class="fixed inset-0 z-50 hidden items-center justify-center glass-backdrop p-4">
+        <div class="bg-stonesurface rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stoneborder view-enter">
+            <div class="px-6 py-4 bg-stonecanvas border-b border-stoneborder flex items-center justify-between">
+                <h3 id="action-modal-title" class="font-display font-extrabold text-lg text-navydeep">Rezervo</h3>
+                <button onclick="closeModal('action-modal')" class="p-1.5 rounded-lg hover:bg-stoneborder/60 text-warmbrown-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitActionModal(event)" class="p-6 space-y-4">
+                <div class="p-4 rounded-2xl bg-stonecanvas border border-stoneborder flex items-center justify-between gap-3">
+                    <div>
+                        <div id="action-item-title" class="font-bold text-sm sm:text-base text-navydeep">Emri</div>
+                        <div id="action-item-sub" class="text-xs text-warmbrown-muted mt-0.5">Detaje</div>
+                    </div>
+                    <div id="action-item-rate" class="font-display font-extrabold text-base sm:text-lg text-burgundy-600 shrink-0">1,500 Lekë</div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-navydeep mb-1">Data e dëshiruar</label>
+                        <input id="action-date" type="date" required class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-medium text-navydeep focus:outline-none focus:border-burgundy-600">
+                    </div>
+                    <div>
+                        <label id="action-qty-label" class="block text-xs font-bold text-navydeep mb-1">Sasia / Kohëzgjatja</label>
+                        <input id="action-qty" type="number" min="1" max="60" value="1" oninput="updateEscrowPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-bold text-navydeep focus:outline-none focus:border-burgundy-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label id="action-notes-label" class="block text-xs font-bold text-navydeep mb-1">Shënime ose mesazh</label>
+                    <textarea id="action-notes" rows="2" required placeholder="Shkruani detajet e kërkesës ose adresën..." class="w-full px-3.5 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep focus:outline-none focus:border-burgundy-600"></textarea>
+                </div>
+
+                <!-- Përmbledhja Escrow -->
+                <div class="p-4 rounded-2xl bg-navydeep text-stonesurface border border-navymid flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-bold text-warmbrown-sand">🔒 Mbrojtje Pagese Escrow</div>
+                        <div class="text-[11px] text-stonecanvas/80">Shuma mbahet e sigurt deri në konfirmimin e përfundimit</div>
+                    </div>
+                    <div id="action-escrow-total" class="font-display font-extrabold text-lg text-white">1,500 Lekë</div>
+                </div>
+
+                <div class="flex items-center justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('action-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-warmbrown-muted hover:bg-stonecanvas">Anulo</button>
+                    <button type="submit" id="action-submit-btn" class="px-6 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all">
+                        Konfirmo me Escrow
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+
+    <!-- 3. Modal Detaje Programi Shkolle (Aftësi Academy) -->
+    <div id="school-modal" class="fixed inset-0 z-50 hidden items-center justify-center glass-backdrop p-4">
+        <div class="bg-stonesurface rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-stoneborder view-enter">
+            <div class="px-6 py-4 bg-stonecanvas border-b border-stoneborder flex items-center justify-between">
+                <h3 id="school-modal-title" class="font-display font-extrabold text-lg text-navydeep">Programet e Shkollës</h3>
+                <button onclick="closeModal('school-modal')" class="p-1.5 rounded-lg hover:bg-stoneborder/60 text-warmbrown-muted">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <p id="school-modal-desc" class="text-sm text-warmbrown-muted leading-relaxed"></p>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-navydeep mb-2">Drejtimet & Kurset Aktive</h4>
+                    <div id="school-modal-programs" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="p-4 rounded-2xl bg-stonecanvas border border-stoneborder text-xs text-navydeep">
+                    <strong class="text-burgundy-700">Regjistrimet & Praktikat:</strong> <span id="school-modal-enrollment"></span>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button onclick="closeModal('school-modal')" class="px-4 py-2.5 rounded-xl text-xs font-bold text-warmbrown-muted hover:bg-stonecanvas">Mbyll</button>
+                    <button onclick="contactSchoolFromModal()" class="px-5 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold">Kërko Bashkëpunim</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NJOFTIMI ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navydeep text-stonesurface px-4 py-3.5 rounded-2xl shadow-2xl border border-navymid flex items-start gap-3 view-enter">
+        <span class="w-7 h-7 rounded-lg bg-burgundy-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+            <i data-lucide="check" class="w-4 h-4"></i>
+        </span>
+        <div>
+            <div id="toast-title" class="text-xs sm:text-sm font-bold text-white">Njoftim</div>
+            <div id="toast-msg" class="text-xs text-stonecanvas/85 mt-0.5 leading-relaxed"></div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT: TË DHËNAT & LOGJIKA ==================== -->
+    <script>
+        // --- TË DHËNAT E PLATFORMAT (NË SHQIP) ---
+        const appData = {
+            pro: [
+                {
+                    id: 'p1',
+                    name: 'A. D.',
+                    trade: 'Elektricist',
+                    city: 'Shkodër',
+                    exp: '12 vite përvojë',
+                    avail: 'Sot',
+                    verified: true,
+                    rating: 4.9,
+                    reviews: 64,
+                    unitPrice: 1500,
+                    priceText: '1,500 Lekë / orë',
+                    beforeAfter: 'Para: Panel i vjetër me mbingarkesë • Pas: Sistem i ri me mbrojtje diferenciale & ndriçim LED.',
+                    avatarBg: 'bg-burgundy-600 text-white',
+                    initials: 'AD'
+                },
+                {
+                    id: 'p2',
+                    name: 'E. M.',
+                    trade: 'Hidraulik',
+                    city: 'Tiranë',
+                    exp: '9 vite përvojë',
+                    avail: 'Sot',
+                    verified: true,
+                    rating: 4.8,
+                    reviews: 51,
+                    unitPrice: 2000,
+                    priceText: '2,000 Lekë / ndërhyrje',
+                    beforeAfter: 'Para: Rrjedhje në kolektor & presion i ulët • Pas: Tubacione të reja PPR & test presioni.',
+                    avatarBg: 'bg-navydeep text-stonesurface',
+                    initials: 'EM'
+                },
+                {
+                    id: 'p3',
+                    name: 'F. Q.',
+                    trade: 'Marangoz',
+                    city: 'Durrës',
+                    exp: '17 vite përvojë',
+                    avail: 'Me rezervim',
+                    verified: true,
+                    rating: 5.0,
+                    reviews: 39,
+                    unitPrice: 3500,
+                    priceText: '3,500 Lekë / ditë',
+                    beforeAfter: 'Para: Hapësirë bosh pa organizim • Pas: Garderobë & raftë druri ahu të punuara me porosi.',
+                    avatarBg: 'bg-burgundy-700 text-white',
+                    initials: 'FQ'
+                },
+                {
+                    id: 'p4',
+                    name: 'V. B.',
+                    trade: 'Rrobaqepës',
+                    city: 'Tiranë',
+                    exp: '14 vite përvojë',
+                    avail: 'Sot',
+                    verified: true,
+                    rating: 4.9,
+                    reviews: 73,
+                    unitPrice: 1200,
+                    priceText: '1,200 Lekë / shërbim',
+                    beforeAfter: 'Para: Veshje jashtë mase & perde të paqepura • Pas: Përshtatje precize & qepje e pastër.',
+                    avatarBg: 'bg-navymid text-stonesurface',
+                    initials: 'VB'
+                },
+                {
+                    id: 'p5',
+                    name: 'I. S.',
+                    trade: 'Mekanik',
+                    city: 'Vlorë',
+                    exp: '11 vite përvojë',
+                    avail: 'Sot',
+                    verified: true,
+                    rating: 4.8,
+                    reviews: 44,
+                    unitPrice: 2500,
+                    priceText: '2,500 Lekë / orë',
+                    beforeAfter: 'Para: Zhurmë në sistemin e frenimit & diagnostikim • Pas: Ndërrim ferrota & balancim i plotë.',
+                    avatarBg: 'bg-burgundy-600 text-white',
+                    initials: 'IS'
+                },
+                {
+                    id: 'p6',
+                    name: 'B. N.',
+                    trade: 'Artizan',
+                    city: 'Shkodër',
+                    exp: '15 vite përvojë',
+                    avail: 'Me rezervim',
+                    verified: false,
+                    rating: 4.7,
+                    reviews: 28,
+                    unitPrice: 2200,
+                    priceText: '2,200 Lekë / ditë',
+                    beforeAfter: 'Para: Mur guri i dëmtuar • Pas: Restaurim artizanal me gëlqere tradicionale & gur natyral.',
+                    avatarBg: 'bg-navydeep text-stonesurface',
+                    initials: 'BN'
+                }
+            ],
+            young: [
+                {
+                    id: 'y1',
+                    name: 'J. K.',
+                    category: 'Content & Media',
+                    city: 'Shkodër',
+                    freeToday: true,
+                    weeklyAvail: 'E lirë sot (14:00–20:00) • E Mërkurë – E Shtunë',
+                    rateText: '1,500 Lekë / orë',
+                    unitPrice: 1500,
+                    portfolio: 'Foto produktesh, video vertikale Reels/TikTok, montazh & kalendar rrjetesh sociale.',
+                    initials: 'JK'
+                },
+                {
+                    id: 'y2',
+                    name: 'D. H.',
+                    category: 'Evente & Parkim',
+                    city: 'Tiranë',
+                    freeToday: true,
+                    weeklyAvail: 'I lirë sot (15:00–23:00) • Fundjava e plotë',
+                    rateText: '900 Lekë / orë',
+                    unitPrice: 900,
+                    portfolio: 'Asistencë në evente, organizim hyrje-daljesh & asistencë në parkim me radhë të rregullt.',
+                    initials: 'DH'
+                },
+                {
+                    id: 'y3',
+                    name: 'K. L.',
+                    category: 'Babysitting',
+                    city: 'Tiranë',
+                    freeToday: false,
+                    weeklyAvail: 'E Hënë – E Premte (15:30–19:30)',
+                    rateText: '850 Lekë / orë',
+                    unitPrice: 850,
+                    portfolio: 'Babysitting i sigurt, lojëra edukative & ndihmë me detyrat e shkollës.',
+                    initials: 'KL'
+                },
+                {
+                    id: 'y4',
+                    name: 'L. P.',
+                    category: 'Art & Dizajn',
+                    city: 'Shkodër',
+                    freeToday: true,
+                    weeklyAvail: 'I lirë sot (11:00–18:00) • Çdo ditë pas 14:00',
+                    rateText: '3,000 Lekë / projekt',
+                    unitPrice: 3000,
+                    portfolio: 'Ilustrime digjitale, dizajn posterash/menu & piktura dekorative në mure.',
+                    initials: 'LP'
+                },
+                {
+                    id: 'y5',
+                    name: 'S. G.',
+                    category: 'Modeling & Promovim',
+                    city: 'Durrës',
+                    freeToday: false,
+                    weeklyAvail: 'E Enjte – E Diel',
+                    rateText: '1,600 Lekë / orë',
+                    unitPrice: 1600,
+                    portfolio: 'Modeling për veshje & aksesorë, prezantim produktesh dhe promovim në evente.',
+                    initials: 'SG'
+                },
+                {
+                    id: 'y6',
+                    name: 'E. R.',
+                    category: 'Kujdes për kafshët',
+                    city: 'Vlorë',
+                    freeToday: true,
+                    weeklyAvail: 'I lirë sot (09:00–17:00) • Mëngjese & Pasdite',
+                    rateText: '700 Lekë / orë',
+                    unitPrice: 700,
+                    portfolio: 'Shëtitje ditore për qen, ushqim dhe kujdes në shtëpi gjatë udhëtimeve të pronarëve.',
+                    initials: 'ER'
+                }
+            ],
+            academyProducts: [
+                {
+                    id: 'ap1',
+                    title: 'Tavolinë Pune & Set Karrigesh nga Dru Ahu',
+                    school: 'Shkolla Profesionale "A. B.", Shkodër',
+                    mentor: 'Mbikëqyrur nga Mësuesi i Praktikës: Pjetër Gega',
+                    priceText: '16,500 Lekë',
+                    unitPrice: 16500,
+                    desc: 'E punuar në punishten shkollore nga nxënësit e degës së Përpunimit të Drurit me lustrim mbrojtës.'
+                },
+                {
+                    id: 'ap2',
+                    title: 'Uniforma & Veshje Pune të Qepura me Porosi',
+                    school: 'Shkolla Profesionale "Hamdi Bushati", Shkodër',
+                    mentor: 'Mbikëqyrur nga Instruktorja: Lindita Meta',
+                    priceText: '5,400 Lekë',
+                    unitPrice: 5400,
+                    desc: 'Pëlhura rezistente dhe qepje e kontrolluar për staf shërbimi, klinika ose punëtori.'
+                },
+                {
+                    id: 'ap3',
+                    title: 'Mbajtëse Metalike & Dekor Artizanal Hekuri',
+                    school: 'Shkolla Teknike Industriale, Durrës',
+                    mentor: 'Mbikëqyrur nga Mësuesi: Sokol Kasa',
+                    priceText: '8,200 Lekë',
+                    unitPrice: 8200,
+                    desc: 'Punim saldimi dhe përpunimi metali i realizuar gjatë orëve të praktikës mësimore.'
+                }
+            ],
+            academyInterns: [
+                {
+                    id: 'ai1',
+                    name: 'Ardit Hasa',
+                    track: 'Teknologji Informacioni',
+                    school: 'Shkolla Profesionale "Gjergj Canco", Tiranë',
+                    city: 'Tiranë',
+                    skills: 'HTML/CSS/JS, Ndihmë IT, Rrjete bazë',
+                    desc: 'Nxënës i vitit të fundit me njohuri praktike në mirëmbajtje kompjuterësh dhe faqe web.'
+                },
+                {
+                    id: 'ai2',
+                    name: 'Klodian Marku',
+                    track: 'Mekanikë',
+                    school: 'Shkolla Profesionale "A. B.", Shkodër',
+                    city: 'Shkodër',
+                    skills: 'Diagnostikim bazë, Sisteme transmisioni, Vegla matëse',
+                    desc: 'I gatshëm për praktikë mësimore në ofiçina mekanike ose servisa automjetesh.'
+                },
+                {
+                    id: 'ai3',
+                    name: 'Alesia Zeneli',
+                    track: 'Hoteleri-Turizëm',
+                    school: 'Shkolla e Hoteleri-Turizmit, Vlorë',
+                    city: 'Vlorë',
+                    skills: 'Shërbim tavoline, Mikpritje, Përgatitje bazë kuzhine',
+                    desc: 'E trajnuar për praktika sezonale dhe mbështetje në restorante ose struktura akomoduese.'
+                },
+                {
+                    id: 'ai4',
+                    name: 'Melisa Çela',
+                    track: 'Rrobaqepësi',
+                    school: 'Shkolla Profesionale "Hamdi Bushati", Shkodër',
+                    city: 'Shkodër',
+                    skills: 'Makinë qepëse, Marrje masash, Riparime veshjesh',
+                    desc: 'E certifikuar në modulin bazë të konfeksioneve, e gatshme për praktikë në atelie.'
+                }
+            ],
+            academySchools: [
+                {
+                    id: 'as1',
+                    name: 'Shkolla Profesionale "A. B."',
+                    city: 'Shkodër',
+                    desc: 'Institucion me traditë në arsimin profesional dhe artizanal, me punishte praktike për zanate dhe teknologji.',
+                    programs: ['Elektroteknikë', 'Mekanikë', 'Përpunim Druri', 'TIK'],
+                    enrollment: 'Pranimet e reja hapen në Qershor; praktikat e biznesit pranohen gjatë gjithë vitit.'
+                },
+                {
+                    id: 'as2',
+                    name: 'Shkolla e Hoteleri-Turizmit',
+                    city: 'Tiranë',
+                    desc: 'Përgatit nxënës për mikpritje, artin e kuzhinës dhe menaxhim shërbimesh me laboratorë të dedikuar.',
+                    programs: ['Kuzhinë & Pastiçeri', 'Shërbim & Bar', 'Menaxhim Hotelerie'],
+                    enrollment: 'Afati i aplikimeve: Maj–Gusht; bashkëpunime me hotele dhe restorante.'
+                },
+                {
+                    id: 'as3',
+                    name: 'Shkolla Profesionale "Beqir Çela"',
+                    city: 'Durrës',
+                    desc: 'Fokus në profilizim teknik, konstruksione metalike dhe aftësi praktike të lidhura drejtpërdrejt me industrinë.',
+                    programs: ['Saldim & Konstruksione', 'Instalime', 'Tekstil & Dizajn'],
+                    enrollment: 'Regjistrimet vjetore në verë; porosi të mbikëqyrura me faturë institucionale.'
+                }
+            ],
+            rent: [
+                {
+                    id: 'r1',
+                    title: 'Trapano Profesional me Goditje + Set Majash',
+                    type: 'Vegla ndërtimi/elektrike',
+                    duration: 'Ditore',
+                    ownerType: 'Profesionist',
+                    ownerName: 'A. D.',
+                    city: 'Shkodër',
+                    rateText: '1,200 Lekë / ditë',
+                    unitPrice: 1200,
+                    status: 'I lirë sot',
+                    specs: 'Fuqi 850W • Sistem SDS • E testuar dhe gati për punë'
+                },
+                {
+                    id: 'r2',
+                    title: 'Kamera Digjitale 4K + Stabilizator & Mikrofon',
+                    type: 'Pajisje media',
+                    duration: 'Me orë',
+                    ownerType: 'Profesionist',
+                    ownerName: 'J. K.',
+                    city: 'Shkodër',
+                    rateText: '600 Lekë / orë',
+                    unitPrice: 600,
+                    status: 'I lirë sot',
+                    specs: 'Video 4K • Audio e pastër • Ideale për krijues përmbajtjeje'
+                },
+                {
+                    id: 'r3',
+                    title: 'Makinë Qepëse Industriale me Motor të Qetë',
+                    type: 'Pajisje artizanale',
+                    duration: 'Javore',
+                    ownerType: 'Biznes',
+                    ownerName: 'Atelier Tekstil Alba',
+                    city: 'Tiranë',
+                    rateText: '4,500 Lekë / javë',
+                    unitPrice: 4500,
+                    status: 'E disponueshme',
+                    specs: 'Qepje e shpejtë & precize • Për pëlhura të lehta dhe mesatare'
+                },
+                {
+                    id: 'r4',
+                    title: 'Punishte Artizanale & Banko Pune me Vegla',
+                    type: 'Ambiente pune',
+                    duration: 'Ditore',
+                    ownerType: 'Shkollë e autorizuar',
+                    ownerName: 'Shkolla Profesionale "A. B."',
+                    city: 'Shkodër',
+                    rateText: '2,500 Lekë / ditë',
+                    unitPrice: 2500,
+                    status: 'Me orar të miratuar',
+                    specs: 'Hapësirë e sigurt punishtjeje • Mjete bazë të kontrolluara'
+                },
+                {
+                    id: 'r5',
+                    title: 'Studio Fotografike & Ndriçim LED me Sfond',
+                    type: 'Ambiente pune',
+                    duration: 'Me orë',
+                    ownerType: 'Biznes',
+                    ownerName: 'Studio Drita',
+                    city: 'Tiranë',
+                    rateText: '1,400 Lekë / orë',
+                    unitPrice: 1400,
+                    status: 'I lirë sot',
+                    specs: '2 Panele LED • Softbox • Sfondë të bardhë & gri'
+                },
+                {
+                    id: 'r6',
+                    title: 'Komplet Veglash Elektrike & Multimetër Dixhital',
+                    type: 'Vegla ndërtimi/elektrike',
+                    duration: 'Mujore',
+                    ownerType: 'Biznes',
+                    ownerName: 'ElektroFurnizim Jug',
+                    city: 'Vlorë',
+                    rateText: '18,000 Lekë / muaj',
+                    unitPrice: 18000,
+                    status: 'E disponueshme',
+                    specs: 'Kuti e plotë me kaçavida të izoluara, pinca & testues'
+                }
+            ]
+        };
+
+        // --- GJENDJA E APLIKACIONIT ---
+        const state = {
+            currentView: 'home',
+            youngFreeOnly: false,
+            academyTab: 'products',
+            providerFreeToday: true,
+            escrowBalance: 14500,
+            activeListingsCount: 2,
+            modalUnitPrice: 0
+        };
+
+        // --- INICIALIZIMI ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            const todayStr = new Date().toISOString().split('T')[0];
+            document.getElementById('action-date').value = todayStr;
+            updateNavState('home');
+            selectRegistrationProfile('citizen');
+            renderProPage();
+            renderYoungPage();
+            renderAcademyProducts();
+            renderAcademyInterns();
+            renderAcademySchools();
+            renderRentPage();
+        });
+
+        // --- NAVIGIMI MES FAQEVE ---
+        function navigateTo(viewName) {
+            state.currentView = viewName;
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('view-enter');
+                void target.offsetWidth;
+                target.classList.add('view-enter');
+            }
+            updateNavState(viewName);
+            closeMobileDrawer();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function updateNavState(viewName) {
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isMatch = btn.getAttribute('data-nav') === viewName;
+                if (isMatch) {
+                    btn.classList.add('bg-burgundy-50', 'text-burgundy-700');
+                    btn.classList.remove('text-warmbrown-muted', 'text-navydeep');
+                } else {
+                    btn.classList.remove('bg-burgundy-50', 'text-burgundy-700');
+                }
+            });
+        }
+
+        function toggleMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            const isHidden = drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', !isHidden);
+            icon.setAttribute('data-lucide', isHidden ? 'x' : 'menu');
+            lucide.createIcons();
+        }
+
+        function closeMobileDrawer() {
+            const drawer = document.getElementById('mobile-drawer');
+            const icon = document.getElementById('mobile-menu-icon');
+            drawer.classList.add('hidden');
+            icon.setAttribute('data-lucide', 'menu');
+        }
+
+        // --- FAQJA 2: AFTËSI PRO ---
+        function renderProPage() {
+            const trade = document.getElementById('pro-filter-trade').value;
+            const city = document.getElementById('pro-filter-city').value;
+            const avail = document.getElementById('pro-filter-avail').value;
+            const ver = document.getElementById('pro-filter-verified').value;
+
+            const list = appData.pro.filter(item => {
+                const mTrade = trade === 'all' || item.trade === trade;
+                const mCity = city === 'all' || item.city === city;
+                const mAvail = avail === 'all' || item.avail === avail;
+                const mVer = ver === 'all' || (item.verified && item.rating >= 4.3);
+                return mTrade && mCity && mAvail && mVer;
+            });
+
+            document.getElementById('pro-results-count').textContent = `${list.length} profesionistë të gjetur`;
+            const grid = document.getElementById('pro-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = emptyStateHtml('Nuk ka profesionistë me këta filtra.', 'resetProFilters()');
+                lucide.createIcons();
+                return;
+            }
+
+            grid.innerHTML = list.map(p => `
+                <article class="bg-stonesurface rounded-3xl p-6 border border-stoneborder shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl ${p.avatarBg} font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                                    ${p.initials}
+                                </div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <h3 class="font-bold text-navydeep text-base">${p.name}</h3>
+                                        ${p.verified ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-burgundy-50 text-burgundy-700 border border-burgundy-100">I Verifikuar ✓</span>' : ''}
+                                    </div>
+                                    <p class="text-xs text-warmbrown-muted font-medium">${p.trade} • ${p.city} • ${p.exp}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-stonecanvas text-navydeep border border-stoneborder shrink-0">
+                                ★ ${p.rating} (${p.reviews})
+                            </span>
+                        </div>
+
+                        <div class="mb-3">
+                            <span class="inline-block text-xs font-bold px-3 py-1 rounded-full ${p.avail.includes('Urgjencë') ? 'bg-burgundy-600 text-white' : 'bg-stonecanvas text-navydeep border border-stoneborder'}">
+                                🕒 ${p.avail}
+                            </span>
+                        </div>
+
+                        <div class="w-full p-3 rounded-2xl bg-stonecanvas border border-stoneborder mb-4">
+                            <div class="flex items-center justify-between text-xs font-bold text-navydeep">
+                                <span class="flex items-center gap-1.5"><i data-lucide="message-circle" class="w-3.5 h-3.5 text-burgundy-600"></i> Reviews</span>
+                                <span class="text-burgundy-700">★ ${p.rating.toFixed(1)} / 5</span>
+                            </div>
+                            <p class="text-[11px] text-warmbrown-muted mt-1">${p.reviews} vlerësime nga klientët</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-stoneborder">
+                        <div class="flex items-baseline justify-between mb-3.5">
+                            <span class="text-xs text-warmbrown-muted">Çmim orientues</span>
+                            <span class="font-display font-extrabold text-lg text-navydeep">${p.priceText}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openActionModal('Rezervo Orarin', '${p.name}', '${p.trade} • ${p.city} (${p.avail})', '${p.priceText}', ${p.unitPrice}, 'Orë / Njësia', 'Konfirmo Rezervimin')" class="py-2.5 px-3 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold transition-colors">
+                                Rezervo Orarin
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function resetProFilters() {
+            document.getElementById('pro-filter-trade').value = 'all';
+            document.getElementById('pro-filter-city').value = 'all';
+            document.getElementById('pro-filter-avail').value = 'all';
+            document.getElementById('pro-filter-verified').value = 'all';
+            renderProPage();
+        }
+
+        // --- FAQJA 3: AFTËSI YOUNG ---
+        function toggleYoungFreeFilter() {
+            state.youngFreeOnly = !state.youngFreeOnly;
+            const btn = document.getElementById('young-free-toggle');
+            if (state.youngFreeOnly) {
+                btn.classList.remove('bg-burgundy-50', 'text-burgundy-700');
+                btn.classList.add('bg-burgundy-600', 'text-white');
+                showToast('Filtri "Jam i lirë sot" aktiv', 'Po shfaqen të rinjtë që kanë shënuar se janë të disponueshëm sot.');
+            } else {
+                btn.classList.add('bg-burgundy-50', 'text-burgundy-700');
+                btn.classList.remove('bg-burgundy-600', 'text-white');
+            }
+            renderYoungPage();
+        }
+
+        function renderYoungPage() {
+            const cat = document.getElementById('young-filter-cat').value;
+            const city = document.getElementById('young-filter-city').value;
+            const q = document.getElementById('young-filter-search').value.trim().toLowerCase();
+
+            const list = appData.young.filter(y => {
+                const mFree = !state.youngFreeOnly || y.freeToday;
+                const mCat = cat === 'all' || y.category === cat;
+                const mCity = city === 'all' || y.city === city;
+                const mQ = !q || y.name.toLowerCase().includes(q) || y.category.toLowerCase().includes(q) || y.portfolio.toLowerCase().includes(q);
+                return mFree && mCat && mCity && mQ;
+            });
+
+            document.getElementById('young-results-count').textContent = `${list.length} profile rinore`;
+            const grid = document.getElementById('young-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-stonesurface rounded-3xl p-10 text-center border border-stoneborder"><p class="text-sm font-semibold text-warmbrown-muted">Nuk ka profile që përputhen me filtrat e zgjedhur.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(y => `
+                <article class="bg-stonesurface rounded-3xl p-6 border ${y.freeToday ? 'border-burgundy-600' : 'border-stoneborder'} shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-navydeep text-stonesurface font-display font-extrabold text-base flex items-center justify-center shrink-0">
+                                    ${y.initials}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navydeep text-base">${y.name}</h3>
+                                    <p class="text-xs font-semibold text-burgundy-600">${y.category} • ${y.city}</p>
+                                </div>
+                            </div>
+                            ${y.freeToday ? '<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-burgundy-600 text-white shrink-0">🟢 I lirë sot</span>' : '<span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-stonecanvas text-warmbrown-muted border border-stoneborder shrink-0">Part-time</span>'}
+                        </div>
+
+                        <div class="p-3 rounded-2xl bg-stonecanvas border border-stoneborder text-xs font-medium text-navydeep mb-3">
+                            🗓️ ${y.weeklyAvail}
+                        </div>
+
+                        <p class="text-xs text-warmbrown-muted leading-relaxed mb-4">
+                            <strong class="text-navydeep">Mini-portofol:</strong> ${y.portfolio}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-stoneborder">
+                        <div class="flex items-baseline justify-between mb-3.5">
+                            <span class="text-xs text-warmbrown-muted">Tarifa</span>
+                            <span class="font-display font-extrabold text-lg text-navydeep">${y.rateText}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="openActionModal('Angazho Tani', '${y.name}', '${y.category} • ${y.city}', '${y.rateText}', ${y.unitPrice}, 'Numri i Orëve / Njësive', 'Angazho me Escrow')" class="py-2.5 px-3 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold transition-colors">
+                                Angazho Tani
+                            </button>
+                            <button onclick="openActionModal('Dërgo Mesazh', '${y.name}', '${y.category} • ${y.city}', '${y.rateText}', ${y.unitPrice}, 'Orë të parashikuara', 'Dërgo Mesazhin')" class="py-2.5 px-3 rounded-xl bg-stonecanvas hover:bg-stoneborder/60 text-navydeep border border-stoneborder text-xs font-bold transition-colors">
+                                Dërgo Mesazh
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // --- FAQJA 4: AFTËSI ACADEMY ---
+        function switchAcademyTab(tabKey) {
+            state.academyTab = tabKey;
+            document.querySelectorAll('.acad-tab').forEach(btn => {
+                const active = btn.getAttribute('data-acad-tab') === tabKey;
+                btn.classList.toggle('bg-burgundy-600', active);
+                btn.classList.toggle('text-white', active);
+                btn.classList.toggle('shadow-sm', active);
+                btn.classList.toggle('bg-stonecanvas', !active);
+                btn.classList.toggle('text-navydeep', !active);
+                btn.classList.toggle('border', !active);
+                btn.classList.toggle('border-stoneborder', !active);
+            });
+
+            document.querySelectorAll('.acad-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`acad-panel-${tabKey}`).classList.remove('hidden');
+        }
+
+        function renderAcademyProducts() {
+            const grid = document.getElementById('acad-panel-products');
+            grid.innerHTML = appData.academyProducts.map(item => `
+                <article class="bg-stonesurface rounded-3xl p-6 border border-stoneborder shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-burgundy-50 text-burgundy-700 border border-burgundy-100">🎓 Punim i Mbikëqyrur</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stonecanvas text-navydeep border border-stoneborder">Kompetencë e Verifikuar ✓</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-navydeep mb-1.5">${item.title}</h3>
+                        <p class="text-xs font-semibold text-burgundy-600 mb-2">${item.school}</p>
+                        <p class="text-xs text-warmbrown-muted leading-relaxed mb-3">${item.desc}</p>
+                        <div class="p-3 rounded-xl bg-stonecanvas border border-stoneborder text-[11px] font-medium text-navydeep mb-4">
+                            ${item.mentor}
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-stoneborder flex items-center justify-between gap-3">
+                        <span class="font-display font-extrabold text-lg text-navydeep">${item.priceText}</span>
+                        <button onclick="openActionModal('Porosit Punim të Mbikëqyrur', '${item.title}', '${item.school}', '${item.priceText}', ${item.unitPrice}, 'Sasia e porosisë', 'Konfirmo Porosinë')" class="px-4 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold transition-colors">
+                            Porosit Punim të Mbikëqyrur
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderAcademyInterns() {
+            const track = document.getElementById('intern-track-filter').value;
+            const list = appData.academyInterns.filter(i => track === 'all' || i.track === track);
+            const grid = document.getElementById('acad-interns-grid');
+
+            grid.innerHTML = list.map(intern => `
+                <article class="bg-stonesurface rounded-3xl p-6 border border-stoneborder shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold text-burgundy-700 bg-burgundy-50 border border-burgundy-100 px-3 py-1 rounded-full">${intern.track}</span>
+                            <span class="text-[11px] font-bold text-navydeep bg-stonecanvas border border-stoneborder px-2.5 py-1 rounded-full">Kompetencë e Verifikuar ✓</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-navydeep">${intern.name}</h3>
+                        <p class="text-xs text-warmbrown-muted font-medium mt-0.5 mb-3">${intern.school} • ${intern.city}</p>
+                        <p class="text-xs text-warmbrown-muted leading-relaxed mb-3">${intern.desc}</p>
+                        <div class="text-xs font-medium text-navydeep bg-stonecanvas p-3 rounded-xl border border-stoneborder mb-4">
+                            <strong>Aftësi:</strong> ${intern.skills}
+                        </div>
+                    </div>
+                    <button onclick="openActionModal('Ofro Praktikë', '${intern.name} (${intern.track})', '${intern.school}', 'Praktikë Mësimore', 0, 'Javë praktikë', 'Dërgo Ofertën e Praktikës')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep hover:bg-burgundy-600 text-white text-xs font-bold transition-colors">
+                        Ofro Praktikë
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        function renderAcademySchools() {
+            const grid = document.getElementById('acad-panel-schools');
+            grid.innerHTML = appData.academySchools.map(sc => `
+                <article class="bg-stonesurface rounded-3xl p-6 border border-stoneborder shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold text-burgundy-700 bg-burgundy-50 px-3 py-1 rounded-full border border-burgundy-100">📍 ${sc.city}</span>
+                        <h3 class="font-bold text-xl text-navydeep mt-3 mb-2">${sc.name}</h3>
+                        <p class="text-xs sm:text-sm text-warmbrown-muted leading-relaxed mb-4">${sc.desc}</p>
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${sc.programs.map(pr => `<span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-stonecanvas border border-stoneborder text-navydeep">${pr}</span>`).join('')}
+                        </div>
+                    </div>
+                    <button onclick="openSchoolModal('${sc.id}')" class="w-full py-2.5 px-4 rounded-xl bg-navydeep hover:bg-burgundy-600 text-white text-xs sm:text-sm font-bold transition-colors">
+                        Shiko Programet e Shkollës
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        let currentSchoolId = null;
+        function openSchoolModal(schoolId) {
+            const sc = appData.academySchools.find(x => x.id === schoolId);
+            if (!sc) return;
+            currentSchoolId = schoolId;
+            document.getElementById('school-modal-title').textContent = sc.name;
+            document.getElementById('school-modal-desc').textContent = `${sc.desc} (${sc.city})`;
+            document.getElementById('school-modal-enrollment').textContent = sc.enrollment;
+            document.getElementById('school-modal-programs').innerHTML = sc.programs
+                .map(p => `<span class="px-3 py-1 rounded-full bg-burgundy-50 text-burgundy-700 text-xs font-bold border border-burgundy-100">${p}</span>`)
+                .join('');
+            const modal = document.getElementById('school-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function contactSchoolFromModal() {
+            const sc = appData.academySchools.find(x => x.id === currentSchoolId);
+            closeModal('school-modal');
+            showToast('Kërkesa u dërgua', `Kontaktuat ${sc ? sc.name : 'shkollën'} për programe, praktika dhe porosi të mbikëqyrura.`);
+        }
+
+        // --- FAQJA 5: AFTËSI RENT ---
+        function renderRentPage() {
+            const type = document.getElementById('rent-filter-type').value;
+            const duration = document.getElementById('rent-filter-duration').value;
+            const owner = document.getElementById('rent-filter-owner').value;
+
+            const list = appData.rent.filter(r => {
+                const mType = type === 'all' || r.type === type;
+                const mDur = duration === 'all' || r.duration === duration;
+                const mOwn = owner === 'all' || r.ownerType === owner;
+                return mType && mDur && mOwn;
+            });
+
+            document.getElementById('rent-results-count').textContent = `${list.length} vegla, pajisje dhe ambiente me qira`;
+            const grid = document.getElementById('rent-grid');
+
+            if (list.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-stonesurface rounded-3xl p-10 text-center border border-stoneborder"><p class="text-sm font-semibold text-warmbrown-muted">Nuk ka asete me qira për filtrat e zgjedhur.</p></div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(r => `
+                <article class="bg-stonesurface rounded-3xl p-6 border border-stoneborder shadow-card hover:shadow-card-hover transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-burgundy-50 text-burgundy-700 border border-burgundy-100">${r.type}</span>
+                            <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-stonecanvas text-navydeep border border-stoneborder">${r.ownerType}</span>
+                        </div>
+                        <h3 class="font-bold text-lg text-navydeep mb-1">${r.title}</h3>
+                        <p class="text-xs text-warmbrown-muted font-medium mb-3">Pronari: <strong class="text-navydeep">${r.ownerName}</strong> • ${r.city} • ${r.duration}</p>
+                        <div class="p-3 rounded-xl bg-stonecanvas border border-stoneborder text-xs text-navydeep mb-3">${r.specs}</div>
+                        <div class="text-xs font-semibold text-burgundy-700 mb-4"><span class="text-navydeep">${r.status}</span></div>
+                    </div>
+                    <div class="pt-4 border-t border-stoneborder flex items-center justify-between gap-3">
+                        <span class="font-display font-extrabold text-lg text-navydeep">${r.rateText}</span>
+                        <button onclick="openActionModal('Rezervo Datat', '${r.title}', '${r.ownerName} (${r.ownerType}) • ${r.city}', '${r.rateText}', ${r.unitPrice}, 'Numri i Njësive (${r.duration})', 'Rezervo Qiranë')" class="px-4 py-2.5 rounded-xl bg-burgundy-600 hover:bg-burgundy-700 text-white text-xs font-bold transition-colors">
+                            Rezervo Datat
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // --- FAQJA 6: REGJISTRIMI & PANELI ---
+        function setWorkspaceMode(mode) {
+            const btnClient = document.getElementById('mode-btn-client');
+            const btnProvider = document.getElementById('mode-btn-provider');
+            const badge = document.getElementById('dash-role-badge');
+
+            if (mode === 'provider') {
+                btnProvider.classList.add('bg-navydeep', 'text-stonesurface', 'shadow-sm');
+                btnProvider.classList.remove('text-warmbrown-muted');
+                btnClient.classList.remove('bg-navydeep', 'text-stonesurface', 'shadow-sm');
+                btnClient.classList.add('text-warmbrown-muted');
+                badge.textContent = 'Modaliteti: Ofrues Shërbimi / Qiradhënës';
+                badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-burgundy-600 text-white';
+                showToast('Kalove në rolin Ofrues', 'Mund të menaxhosh statusin "Jam i lirë sot" dhe listimet e tua.');
+            } else {
+                btnClient.classList.add('bg-navydeep', 'text-stonesurface', 'shadow-sm');
+                btnClient.classList.remove('text-warmbrown-muted');
+                btnProvider.classList.remove('bg-navydeep', 'text-stonesurface', 'shadow-sm');
+                btnProvider.classList.add('text-warmbrown-muted');
+                badge.textContent = 'Modaliteti: Klient / Blerës';
+                badge.className = 'text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-navydeep text-stonesurface';
+            }
+        }
+
+        function selectRegistrationProfile(profileKey) {
+            document.querySelectorAll('.reg-profile-btn').forEach(btn => {
+                const match = btn.getAttribute('data-profile') === profileKey;
+                btn.classList.toggle('border-2', match);
+                btn.classList.toggle('border-burgundy-600', match);
+                btn.classList.toggle('bg-burgundy-50/70', match);
+                btn.classList.toggle('border', !match);
+                btn.classList.toggle('border-stoneborder', !match);
+                btn.classList.toggle('bg-stonecanvas', !match);
+            });
+
+            const nameLabel = document.getElementById('reg-name-label');
+            const adaptive = document.getElementById('reg-adaptive-fields');
+
+            if (profileKey === 'citizen') {
+                nameLabel.textContent = 'Emri i Qytetarit ose Emri i Biznesit';
+                adaptive.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-navydeep mb-1.5">Lloji i Llogarisë</label>
+                        <select class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-semibold text-navydeep">
+                            <option>Qytetar / Familje</option>
+                            <option>Biznes / Kompani</option>
+                        </select>
+                    </div>`;
+            } else if (profileKey === 'pro') {
+                nameLabel.textContent = 'Emri i Profesionistit / Artizanit';
+                adaptive.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-navydeep mb-1.5">Zanati Kryesor</label>
+                            <select class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-semibold text-navydeep">
+                                <option>Elektricist</option><option>Hidraulik</option><option>Mekanik</option>
+                                <option>Marangoz</option><option>Bojaxhi</option><option>Rrobaqepës</option>
+                                <option>Kopshtar</option><option>Teknik</option><option>Artizan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-navydeep mb-1.5">Vitet e Përvojës</label>
+                            <input type="number" min="1" max="50" value="5" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep">
+                        </div>
+                    </div>`;
+            } else if (profileKey === 'young') {
+                nameLabel.textContent = 'Emri dhe Mbiemri (I Ri / Nxënës)';
+                adaptive.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-navydeep mb-1.5">Talenti ose Shërbimi Part-Time</label>
+                        <select class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm font-semibold text-navydeep">
+                            <option>Content & Media (foto, video, montazh, rrjete sociale)</option>
+                            <option>Modeling & Promovim</option>
+                            <option>Muzikë</option>
+                            <option>Art & Dizajn</option>
+                            <option>Sport</option>
+                            <option>Kujdes për kafshët</option>
+                            <option>Babysitting</option>
+                            <option>Asistencë në evente & parkim</option>
+                        </select>
+                    </div>`;
+            } else if (profileKey === 'school') {
+                nameLabel.textContent = 'Emri i Shkollës Profesionale / Artizanale';
+                adaptive.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-navydeep mb-1.5">Drejtimet & Programet Kryesore</label>
+                        <input type="text" required placeholder="p.sh. TIK, Mekanikë, Hoteleri-Turizëm, Rrobaqepësi" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep">
+                    </div>`;
+            } else if (profileKey === 'owner') {
+                nameLabel.textContent = 'Emri i Pronarit / Biznesit / Shkollës';
+                adaptive.innerHTML = `
+                    <div>
+                        <label class="block text-xs font-bold text-navydeep mb-1.5">Veglat, Pajisjet ose Ambientet për Qira</label>
+                        <input type="text" required placeholder="p.sh. Vegla ndërtimi, kamera/media, punishte, studio" class="w-full px-4 py-2.5 rounded-xl bg-stonecanvas border border-stoneborder text-sm text-navydeep">
+                    </div>`;
+            }
+        }
+
+        function setDashboardAvailability(value) {
+            const dot = document.getElementById('dash-free-dot');
+            const desc = document.getElementById('dash-free-desc');
+            const descriptions = {
+                today: 'Profili yt shfaqet si i disponueshëm sot',
+                booking: 'Klientët mund të të kontaktojnë për të rezervuar një orar',
+                unavailable: 'Profili yt nuk shfaqet si i disponueshëm për momentin'
+            };
+            dot.className = 'w-2.5 h-2.5 rounded-full ' + (value === 'today' ? 'bg-emerald-500' : value === 'booking' ? 'bg-amber-500' : 'bg-red-500');
+            desc.textContent = descriptions[value] || descriptions.unavailable;
+            state.providerAvailability = value;
+            state.providerFreeToday = value === 'today';
+            showToast('Disponueshmëria u përditësua', descriptions[value] || descriptions.unavailable);
+        }
+
+        function removeDashboardListing(button) {
+            const item = button.closest('li');
+            if (!item) return;
+            const title = item.querySelector('.font-bold')?.textContent?.trim() || 'Ky listim';
+            if (!confirm(`A dëshiron ta fshish "${title}" nga listimet dhe aktiviteti yt?`)) return;
+            item.remove();
+            const list = document.getElementById('dash-listings-list');
+            state.activeListingsCount = list ? list.querySelectorAll('li').length : 0;
+            document.getElementById('dash-active-listings').textContent = state.activeListingsCount;
+            showToast('Listimi u fshi', `${title} u hoq nga aktiviteti yt.`);
+        }
+
+        function addQuickListing() {
+            state.activeListingsCount += 1;
+            document.getElementById('dash-active-listings').textContent = state.activeListingsCount;
+            const ul = document.getElementById('dash-listings-list');
+            const li = document.createElement('li');
+            li.className = 'p-3.5 rounded-xl bg-stonecanvas border border-stoneborder flex items-center justify-between text-xs view-enter';
+            li.innerHTML = `
+                <div class="min-w-0 pr-2">
+                    <div class="font-bold text-navydeep">Listim i Ri #${state.activeListingsCount}</div>
+                    <div class="text-warmbrown-muted">Publikuar në platformë • Gati për rezervime</div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <span class="px-2.5 py-1 rounded-full bg-burgundy-50 text-burgundy-700 border border-burgundy-100 font-bold">Aktiv</span>
+                    <button type="button" onclick="removeDashboardListing(this)" aria-label="Fshi këtë listim" title="Fshi listimin" class="w-9 h-9 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 flex items-center justify-center transition-colors"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                </div>
+            `;
+            ul.prepend(li);
+            if (window.lucide) lucide.createIcons({ root: li });
+            showToast('Listimi u shtua', 'Listimi i ri u shfaq në panelin tënd.');
+        }
+
+        function handleRegistrationSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name-input').value.trim();
+            showToast('Regjistrimi u krye me sukses!', `Mirësevini në aftësi., ${name}. Profili juaj u aktivizua.`);
+            e.target.reset();
+            selectRegistrationProfile('citizen');
+        }
+
+        // --- MODALET & ESCROW ---
+        function openActionModal(title, itemTitle, itemSub, rateText, unitPrice, qtyLabel, submitLabel) {
+            state.modalUnitPrice = unitPrice || 0;
+            document.getElementById('action-modal-title').textContent = title;
+            document.getElementById('action-item-title').textContent = itemTitle;
+            document.getElementById('action-item-sub').textContent = itemSub;
+            document.getElementById('action-item-rate').textContent = rateText;
+            document.getElementById('action-qty-label').textContent = qtyLabel;
+            document.getElementById('action-submit-btn').textContent = submitLabel;
+            document.getElementById('action-qty').value = 1;
+            document.getElementById('action-notes').value = '';
+            updateEscrowPreview();
+
+            const modal = document.getElementById('action-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateEscrowPreview() {
+            const qty = Math.max(1, parseInt(document.getElementById('action-qty').value) || 1);
+            const total = qty * state.modalUnitPrice;
+            const totalEl = document.getElementById('action-escrow-total');
+            if (state.modalUnitPrice > 0) {
+                totalEl.textContent = `${total.toLocaleString('en-US')} Lekë`;
+            } else {
+                totalEl.textContent = 'Pa pagesë (Praktikë)';
+            }
+        }
+
+        function submitActionModal(e) {
+            e.preventDefault();
+            const itemTitle = document.getElementById('action-item-title').textContent;
+            const totalText = document.getElementById('action-escrow-total').textContent;
+            const qty = Math.max(1, parseInt(document.getElementById('action-qty').value) || 1);
+            const added = qty * state.modalUnitPrice;
+
+            if (added > 0) {
+                state.escrowBalance += added;
+                document.getElementById('dash-escrow-balance').textContent = `${state.escrowBalance.toLocaleString('en-US')} Lekë`;
+            }
+
+            closeModal('action-modal');
+            showToast('Kërkesa u regjistrua 🔒', `${itemTitle} — ${totalText}. Mbrojtur me sistemin Escrow.`);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function emptyStateHtml(msg, resetFn) {
+            return `
+                <div class="col-span-full bg-stonesurface rounded-3xl p-10 text-center border border-stoneborder">
+                    <p class="text-sm font-semibold text-warmbrown-muted mb-4">${msg}</p>
+                    <button onclick="${resetFn}" class="px-5 py-2.5 rounded-xl bg-burgundy-600 text-white text-xs font-bold">Rivendos Filtrat</button>
+                </div>
+            `;
+        }
+
+        function showToast(title, msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-msg').textContent = msg;
+            box.classList.remove('hidden');
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 4200);
+        }
+    </script>
+
+<script id="aftesi-preferences">
+(function () {
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('aftesi-theme') || 'light';
+    const savedLang = localStorage.getItem('aftesi-language') || 'sq';
+    root.setAttribute('data-aft-theme', savedTheme);
+    root.setAttribute('lang', savedLang);
+
+    const translations = {
+        "Home": "Home",
+        "Aftësi Pro": "Skills Pro",
+        "Aftësi Young": "Skills Young",
+        "Aftësi Academy": "Skills Academy",
+        "Aftësi Rent": "Skills Rent",
+        "Regjistrohu / Paneli": "Sign up / Dashboard",
+        "Regjistrohu / Paneli i Kontrollit": "Sign up / Control Panel",
+        "Platformë Digjitale e Zhvilluar për Qytetarë, Biznese & Shkolla": "A Digital Platform for People, Businesses & Schools",
+        "Platforma Digjitale e Aftësive dhe Mundësive": "Digital Skills & Opportunities Platform",
+        "Ekosistem Digjital": "Digital Ecosystem",
+        "Lidhim aftësitë me mundësitë.": "Connecting skills with opportunities.",
+        "Eksploro mundësitë": "Explore opportunities",
+        "Shërbime & Zanate": "Services & Trades",
+        "Punë Fleksibël": "Flexible Work",
+        "Shkolla & Praktika": "Schools & Internships",
+        "Qira Veglash & Ambientesh": "Tools & Spaces Rental",
+        "Kërko shërbim ose aftësi": "Find a service or skill",
+        "Kërko": "Search",
+        "Të gjitha kategoritë": "All categories",
+        "Qyteti": "City",
+        "Disponueshmëria": "Availability",
+        "I disponueshëm sot": "Available today",
+        "Me rezervim": "By reservation",
+        "Nuk jam i disponueshëm": "Unavailable",
+        "Listimet & Aktiviteti Im": "My Listings & Activity",
+        "Shto Listim të Shpejtë": "Add Quick Listing",
+        "Paneli Live i Përdoruesit": "Live User Dashboard",
+        "Pagesa të mbrojtura": "Protected Payments",
+        "Bilanci": "Balance",
+        "Tarifa": "Rate",
+        "Angazho Tani": "Hire Now",
+        "Dërgo Mesazh": "Send Message",
+        "Reviews": "Reviews",
+        "Vetëm të verifikuarit 4.3 e sipër": "Verified only, 4.3+",
+        "Sot": "Today",
+        "Me rezervim": "By reservation",
+        "Publiko": "Publish",
+        "Ruaj": "Save",
+        "Anulo": "Cancel",
+        "Mbyll": "Close",
+        "Emri": "Name",
+        "Mbiemri": "Surname",
+        "Email": "Email",
+        "Fjalëkalimi": "Password",
+        "Hyr": "Log in",
+        "Dil": "Log out"
+    };
+    const originals = new WeakMap();
+
+    function translatePage(lang) {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(node => {
+            if (!originals.has(node)) originals.set(node, node.nodeValue);
+            const original = originals.get(node);
+            const trimmed = original.trim();
+            if (!trimmed) return;
+            let translated = translations[trimmed];
+            if (lang === 'sq') translated = trimmed;
+            if (lang === 'en' && translated) {
+                node.nodeValue = original.replace(trimmed, translated);
+            } else if (lang === 'sq') {
+                node.nodeValue = original;
+            }
+        });
+        document.querySelectorAll('[placeholder]').forEach(el => {
+            if (!el.dataset.sqPlaceholder) el.dataset.sqPlaceholder = el.placeholder;
+            const sq = el.dataset.sqPlaceholder;
+            if (lang === 'en') el.placeholder = translations[sq] || sq;
+            else el.placeholder = sq;
+        });
+        document.querySelectorAll('[aria-label]').forEach(el => {
+            if (!el.dataset.sqAria) el.dataset.sqAria = el.getAttribute('aria-label');
+            const sq = el.dataset.sqAria;
+            if (lang === 'en') el.setAttribute('aria-label', translations[sq] || sq);
+            else el.setAttribute('aria-label', sq);
+        });
+        root.setAttribute('lang', lang);
+        localStorage.setItem('aftesi-language', lang);
+    }
+
+    window.toggleAftesiTheme = function () {
+        const next = root.getAttribute('data-aft-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-aft-theme', next);
+        localStorage.setItem('aftesi-theme', next);
+        const icon = document.getElementById('theme-toggle-icon');
+        if (icon) {
+            icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
+            if (window.lucide) lucide.createIcons();
+        }
+        const btn = document.getElementById('theme-toggle');
+        if (btn) btn.title = next === 'dark' ? 'Kalo në Light mode' : 'Kalo në Dark mode';
+    };
+    window.toggleLanguageMenu = function () {
+        const menu = document.getElementById('language-menu');
+        if (menu) menu.classList.toggle('hidden');
+    };
+    window.setAftesiLanguage = function (lang) {
+        translatePage(lang);
+        const menu = document.getElementById('language-menu');
+        if (menu) menu.classList.add('hidden');
+    };
+    document.addEventListener('click', function (event) {
+        const menu = document.getElementById('language-menu');
+        const toggle = document.getElementById('language-toggle');
+        if (menu && toggle && !menu.contains(event.target) && !toggle.contains(event.target)) menu.classList.add('hidden');
+    });
+    document.addEventListener('DOMContentLoaded', function () {
+        const icon = document.getElementById('theme-toggle-icon');
+        if (icon) icon.setAttribute('data-lucide', savedTheme === 'dark' ? 'sun' : 'moon');
+        translatePage(savedLang);
+        if (window.lucide) lucide.createIcons();
+    });
+    // Apply saved language even if this script runs after DOMContentLoaded.
+    if (document.readyState !== 'loading') {
+        const icon = document.getElementById('theme-toggle-icon');
+        if (icon) icon.setAttribute('data-lucide', savedTheme === 'dark' ? 'sun' : 'moon');
+        translatePage(savedLang);
+    }
+})();
+</script>
+
+</body>
+</html>
